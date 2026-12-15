@@ -158,33 +158,33 @@ COUNTRIES = [
       rules=['Consumer information, including fibre content and care, is expected in Hebrew; your importer will confirm the exact label text.',
              'Israel has been reforming its import rules to accept many products that meet EU standards, so EU-compliant labelling and testing is a good baseline.'],
       extra='Sea routes from India to Israel can run through the Red Sea or around Africa depending on conditions, so we confirm routing and transit with each booking.'),
- dict(slug='saudi-arabia', name='Saudi Arabia', adj='Saudi', region='Middle East', ports='Jeddah (Red Sea) and Dammam (Gulf)', sea=(1, 3), air='1–3',
+ dict(slug='saudi-arabia', muslim=True, name='Saudi Arabia', adj='Saudi', region='Middle East', ports='Jeddah (Red Sea) and Dammam (Gulf)', sea=(1, 3), air='1–3',
       langs='Arabic (Arabic and English common)', tz=2.5, city='Riyadh', dst=False,
       week='The Saudi weekend is Friday and Saturday; we overlap Monday to Thursday in full, and Sunday messages are answered on Monday morning, India time.',
       channels='Noon, Namshi, regional retail groups and D2C brands',
       trade='Saudi Arabia applies the GCC common external tariff. India and the GCC have discussed a free trade agreement; check the current position.',
       rules=GCC_RULES + ['Imports of regulated products, including textiles, go through SASO conformity requirements and the SABER platform; your importer applies for the certificates.'],
       extra='Saudi retail is growing fast, with modest-wear, abayas and resort ranges in demand; we make long, layered and loose-fit styles in breathable fabrics.'),
- dict(slug='qatar', name='Qatar', adj='Qatari', region='Middle East', ports='Hamad Port', sea=(1, 3), air='1–3',
+ dict(slug='qatar', muslim=True, name='Qatar', adj='Qatari', region='Middle East', ports='Hamad Port', sea=(1, 3), air='1–3',
       langs='Arabic and English', tz=2.5, city='Doha', dst=False,
       week='Qatar’s weekend is Friday and Saturday; we overlap Monday to Thursday in full.',
       channels='regional retail groups, malls and online stores',
       trade='Qatar applies the GCC common external tariff. Check the current rate for your HS codes.',
       rules=GCC_RULES,
       extra='Short transit from India’s west coast makes repeat and top-up orders practical for Qatari retailers.'),
- dict(slug='kuwait', name='Kuwait', adj='Kuwaiti', region='Middle East', ports='Shuwaikh and Shuaiba', sea=(1, 3), air='1–3',
+ dict(slug='kuwait', muslim=True, name='Kuwait', adj='Kuwaiti', region='Middle East', ports='Shuwaikh and Shuaiba', sea=(1, 3), air='1–3',
       langs='Arabic and English', tz=2.5, city='Kuwait City', dst=False,
       week='Kuwait’s weekend is Friday and Saturday; we overlap Monday to Thursday in full.',
       channels='regional retail groups and online stores',
       trade='Kuwait applies the GCC common external tariff. Check the current rate for your HS codes.',
       rules=GCC_RULES, extra='Most Kuwaiti orders ship by sea in one to three weeks; urgent top-ups can go by air.'),
- dict(slug='oman', name='Oman', adj='Omani', region='Middle East', ports='Sohar and Salalah', sea=(1, 2), air='1–3',
+ dict(slug='oman', muslim=True, name='Oman', adj='Omani', region='Middle East', ports='Sohar and Salalah', sea=(1, 2), air='1–3',
       langs='Arabic and English', tz=1.5, city='Muscat', dst=False,
       week='Oman’s weekend is Friday and Saturday; we overlap Monday to Thursday in full, and the time difference is only an hour and a half.',
       channels='regional retail groups and online stores',
       trade='India and Oman signed a Comprehensive Economic Partnership Agreement in December 2025; check whether it is in force for your HS codes. Until then the GCC common external tariff applies.',
       rules=GCC_RULES, extra='Oman is one of the closest markets to India’s west coast by sea.'),
- dict(slug='bahrain', name='Bahrain', adj='Bahraini', region='Middle East', ports='Khalifa bin Salman Port', sea=(1, 3), air='1–3',
+ dict(slug='bahrain', muslim=True, name='Bahrain', adj='Bahraini', region='Middle East', ports='Khalifa bin Salman Port', sea=(1, 3), air='1–3',
       langs='Arabic and English', tz=2.5, city='Manama', dst=False,
       week='Bahrain’s weekend is Friday and Saturday; we overlap Monday to Thursday in full.',
       channels='regional retail groups and online stores',
@@ -227,13 +227,13 @@ COUNTRIES = [
       rules=['Care labelling for clothing is mandatory under New Zealand’s consumer information standard.',
              'Children’s nightwear must meet the mandatory flammability and labelling standard.'],
       extra='Most New Zealand orders transship through Singapore or an Australian port; we confirm routing at booking.'),
- dict(slug='singapore', name='Singapore', adj='Singaporean', region='Asia-Pacific', ports='Singapore', sea=(1, 2), air='1–3',
+ dict(slug='singapore', climate='tropical', name='Singapore', adj='Singaporean', region='Asia-Pacific', ports='Singapore', sea=(1, 2), air='1–3',
       langs='English', tz=-2.5, city='Singapore', dst=False, week=None,
       channels='Zalora, Shopee, Lazada, malls and D2C brands',
       trade='Singapore charges no customs duty on clothing; GST applies on import. India and Singapore also have the CECA trade agreement.',
       rules=['Labels in English are standard.', 'Singapore is a regional hub: many brands hold stock there and ship across Southeast Asia.'],
       extra='Sea transit from India to Singapore is short, so smaller, more frequent shipments are practical.'),
- dict(slug='malaysia', name='Malaysia', adj='Malaysian', region='Asia-Pacific', ports='Port Klang and Penang', sea=(1, 3), air='1–3',
+ dict(slug='malaysia', muslim=True, climate='tropical', name='Malaysia', adj='Malaysian', region='Asia-Pacific', ports='Port Klang and Penang', sea=(1, 3), air='1–3',
       langs='Bahasa Malaysia or English', tz=-2.5, city='Kuala Lumpur', dst=False, week=None,
       channels='Zalora, Shopee, Lazada and D2C brands',
       trade='India and Malaysia trade under the ASEAN–India Trade in Goods Agreement and the bilateral CECA; check the preferential rate for your HS codes.',
@@ -267,6 +267,34 @@ EU_TRADE = ('India and the EU concluded negotiations on a free trade agreement i
             'standard EU duties apply to most garments (often around 12%). Check the current rate for your HS codes.')
 
 REGIONS = ['Europe', 'Middle East', 'Americas', 'Asia-Pacific', 'Africa']
+
+
+from content_countries2 import COUNTRIES2  # noqa: E402
+
+COUNTRIES = COUNTRIES + COUNTRIES2
+
+
+def calendar_html(c):
+    """Buying calendar by season pattern, plus Ramadan / Eid timing where it drives demand."""
+    sea = '%d–%d weeks' % c['sea']
+    if c.get('climate') == 'tropical':
+        rows = [('Year-round core', 'Brief and sample any time; most brands drop new styles monthly or each quarter.'),
+                ('Festive peaks', 'Develop festive and gifting ranges about four months before the date they must be in store.')]
+    elif c.get('south'):
+        rows = [('Spring/Summer (Sep–Feb in store)', 'Design and sample Feb–Apr · bulk May–Jul · land Jul–Sep'),
+                ('Autumn/Winter (Mar–Aug in store)', 'Design and sample Aug–Oct · bulk Nov–Jan · land Jan–Mar'),
+                ('Christmas and summer holidays', 'Land by October')]
+    else:
+        rows = [('Spring/Summer (Feb–Jul in store)', 'Design and sample Aug–Oct · bulk Nov–Jan · land Jan–Mar'),
+                ('Autumn/Winter (Aug–Jan in store)', 'Design and sample Feb–Apr · bulk May–Jul · land Jul–Sep'),
+                ('Holiday and gifting', 'Land by October')]
+    if c.get('muslim'):
+        rows.append(('Ramadan and Eid', 'Ramadan is expected to begin around 8 February 2027 and 28 January 2028 (moon-sighting dates). '
+                     'Festive stock should land three to four weeks before; for 2028, start sampling by September 2027.'))
+    body = ''.join('<tr><th>%s</th><td>%s</td></tr>' % r for r in rows)
+    return ('<div class="tbl"><table><thead><tr><th>Season</th><th>When to work with us</th></tr></thead><tbody>%s</tbody></table></div>'
+            '<p>Timings include about 15 days for samples, about 25 days for bulk and %s of sea transit to %s. '
+            'Air freight shortens the last step to %s days.</p>' % (body, sea, _the(c['name']), c['air']))
 
 
 def page_slug(c):
@@ -362,6 +390,7 @@ def build_country_pages(facts):
                     ('See also <a href="%s.html">our regional page</a>.' % regional) if regional else '')),
                 ('Working with us from %s' % N, '<p>%s %s Your merchandiser in Noida replies within one working day with costing, MOQ and a sampling slot, and orders can be tracked in the Lal10 for Brands app.</p>'
                  '<p><strong>Where %s brands sell:</strong> we pack and ticket to the requirements of %s.</p>' % (_tz(c), week, A, c['channels'])),
+                ('Buying calendar for %s brands' % A, calendar_html(c)),
                 ('Delivery date calculator', '<div class="calc" data-calc="%s"></div>' % c['slug']),
             ],
             'faqs': [

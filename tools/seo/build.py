@@ -27,7 +27,8 @@ from content_more import GUIDES as MORE_GUIDES, PRODUCTS as MORE_PRODUCTS  # noq
 from content_more2 import (GUIDES as MORE_GUIDES2, PRODUCTS as MORE_PRODUCTS2,  # noqa: E402
                            SRC as SOURCES, SOURCES_FOR)
 
-from content_countries import build_country_pages, hub_page as country_hub, calc_data  # noqa: E402
+from content_countries import build_country_pages, hub_page as country_hub, calc_data, COUNTRIES, EXISTING  # noqa: E402
+from content_lang import LANGS, CAT_SLUGS  # noqa: E402
 
 PRODUCT_PAGES = PRODUCT_PAGES + MORE_PRODUCTS + MORE_PRODUCTS2
 GUIDE_PAGES = GUIDE_PAGES + MORE_GUIDES + MORE_GUIDES2
@@ -69,6 +70,55 @@ SECTION_LABEL = {'service': 'Services', 'product': 'Services', 'market': 'Servic
 SECTION_HUB = {'service': 'services.html', 'product': 'services.html', 'market': 'services.html',
                'guide': 'guides.html', 'country': 'clothing-manufacturer-by-country.html'}
 COUNTRY_PAGES = []  # filled in main()
+LANG_PAGES = []  # filled in main()
+
+UI_EN = dict(home='Home', countries='By country', short='Short answer', key_facts='Key facts',
+             updated='Updated 15 December 2026 · By the merchandising team at The Manufacturing House (Lal10), Noida',
+             toc='On this page', faq_eyebrow='FAQ', faq_h='Questions buyers ask', keep='Keep reading', related='Related pages',
+             quote='Get a quote in 1 working day', lookbook='See the lookbook', start='Start a project',
+             cta_eyebrow='Start a project', cta_h='Send us a tech pack. We’ll send back a sample.',
+             cta_lede='Send a tech pack, a reference garment or just a target price. A merchandiser replies within one working day '
+                      'with costing, MOQ and a sampling slot. Low MOQs from 25 units per style on select designs.',
+             name='Your name *', company='Brand / company', email='Work email *', phone='Phone / WhatsApp', country='Country *',
+             other='Which country?', making='What are you making?', units='Units per style', launch='Target launch',
+             launch_ph='e.g. March 2027', message='Tell us about the order',
+             message_ph='Styles, fabric, target price, FOB or landed, links to a tech pack or references',
+             submit='Get costing, MOQ and a sampling slot',
+             note='A merchandiser replies within one working day. We use your details only to reply to this enquiry.',
+             privacy='Privacy', or_email='Or email', choose='Choose', choose_country='Choose a country', other_country='Other country',
+             err='Please add your name, a valid email and your country.',
+             ok='Thank you. Your brief is with our merchandising team. Expect costing, MOQ and a sampling slot within one working day.',
+             almost='Almost done. Send your brief to a merchandiser by email or WhatsApp. We reply within one working day.',
+             send_email='Send by email', send_wa='Send on WhatsApp', ship_to='Ship to', brief_on='Brief sent on',
+             approve='Days you need to approve the sample', c_sample='Sample in your hands*', c_bulk='Bulk ready to ship',
+             c_sea='Arrives by sea', c_air='Arrives by air',
+             c_note='*Samples about 15 days; bulk about 25 days after approval; transit is typical port to port and excludes '
+                    'customs clearance. Estimates, not a commitment.',
+             c_cta='Lock in this timeline: get a quote', consent='We use analytics cookies only if you agree.',
+             accept='Accept', decline='Decline', quick_h='Get a quote in one working day',
+             quick_p='Tell us where you sell and what you make. A merchandiser replies with costing, MOQ and a sampling slot.',
+             quick_btn='Get my quote')
+QUICK_UI = {
+    'de': ('Angebot in einem Werktag', 'Sagen Sie uns, wo Sie verkaufen und was Sie fertigen möchten.', 'Angebot anfordern'),
+    'fr': ('Devis en un jour ouvré', 'Dites-nous où vous vendez et ce que vous fabriquez.', 'Recevoir mon devis'),
+    'es': ('Presupuesto en un día hábil', 'Díganos dónde vende y qué quiere fabricar.', 'Pedir presupuesto'),
+    'it': ('Preventivo in un giorno lavorativo', 'Diteci dove vendete e cosa volete produrre.', 'Chiedi il preventivo'),
+    'nl': ('Offerte binnen één werkdag', 'Vertel ons waar u verkoopt en wat u wilt laten maken.', 'Offerte aanvragen'),
+    'pt': ('Orçamento num dia útil', 'Diga-nos onde vende e o que quer produzir.', 'Pedir orçamento'),
+    'ar': ('عرض سعر خلال يوم عمل', 'أخبرنا أين تبيع وماذا تريد أن تصنع.', 'اطلب عرض السعر'),
+    'he': ('הצעת מחיר תוך יום עבודה', 'ספרו לנו איפה אתם מוכרים ומה תרצו לייצר.', 'קבלו הצעת מחיר'),
+    'ru': ('Расчёт за один рабочий день', 'Расскажите, где вы продаёте и что хотите производить.', 'Получить расчёт'),
+}
+for _L in LANGS:
+    _q = QUICK_UI[_L['code']]
+    _L['ui'] = dict(UI_EN, **_L['ui'])
+    _L['ui'].update(quick_h=_q[0], quick_p=_q[1], quick_btn=_q[2], cats=_L['cats'], cnames=_L['countries'])
+U = UI_EN
+I18N_KEYS = ['err', 'ok', 'almost', 'send_email', 'send_wa', 'ship_to', 'brief_on', 'approve', 'c_sample', 'c_bulk', 'c_sea',
+             'c_air', 'c_note', 'c_cta', 'choose_country', 'other_country', 'consent', 'accept', 'decline', 'privacy']
+LANG_LINK = {'de': 'Diese Seite auf Deutsch', 'fr': 'Lire en français', 'es': 'Leer en español', 'it': 'Leggi in italiano',
+             'nl': 'Lees in het Nederlands', 'pt': 'Ler em português', 'ar': 'اقرأ بالعربية', 'he': 'לקריאה בעברית',
+             'ru': 'Читать на русском'}
 POPULAR = ['germany', 'france', 'netherlands', 'spain', 'italy', 'sweden', 'denmark', 'switzerland', 'israel',
            'saudi-arabia', 'canada', 'australia', 'russia', 'poland']
 
@@ -82,7 +132,7 @@ def strip_tags(s):
 
 
 def all_pages():
-    return SERVICE_PAGES + PRODUCT_PAGES + MARKET_PAGES + GUIDE_PAGES + COUNTRY_PAGES
+    return SERVICE_PAGES + PRODUCT_PAGES + MARKET_PAGES + GUIDE_PAGES + COUNTRY_PAGES + LANG_PAGES
 
 
 def page_index():
@@ -102,7 +152,7 @@ def header_html(active):
 </a>
 <button type="button" class="mnav-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mainnav"><svg class="ic-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"></path><path d="M4 12h16"></path><path d="M4 17h16"></path></svg><svg class="ic-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg></button>
 <nav id="mainnav" aria-label="Main" style="display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center">{links}</nav>
-<a href="#start" class="btn btn-red" style="min-height:44px;padding:0 20px">Start a project {ARROW}</a>
+<a href="#start" class="btn btn-red" style="min-height:44px;padding:0 20px">{U['start']} {ARROW}</a>
 </div>
 </header>'''
 
@@ -123,6 +173,8 @@ def footer_links_html():
                 '</div>', '<a href="clothing-manufacturer-by-country.html"><strong>All countries →</strong></a></div>')
             + col('Popular countries', ['clothing-manufacturer-india-' + c for c in POPULAR])
             + col('Buyer guides', [p['slug'] for p in GUIDE_PAGES])
+            + '<div class="fl-col"><span class="mono fl-h">Other languages</span>%s</div>' % ''.join(
+                '<a href="%s.html" lang="%s" hreflang="%s">%s</a>' % (L['slug'], L['code'], L['code'], L['native']) for L in LANGS)
             + '</nav>')
 
 
@@ -150,44 +202,74 @@ def footer_html():
 def cta_html():
     return f'''<section id="start" class="cta">
 <div class="wrap">
-<p class="mono eyebrow" style="color:#FF6B52">Start a project</p>
-<h2 class="disp" style="font-size:clamp(40px,5.4vw,84px);color:#fff;margin-top:18px">Send us a tech pack. We’ll send back a sample.</h2>
-<p class="lede" style="color:#CFCBC3;max-width:760px;margin-top:22px">Send a tech pack, a reference garment or just a target price. A merchandiser replies within one working day with costing, MOQ and a sampling slot. Low MOQs {FACTS['moq']}.</p>
+<p class="mono eyebrow" style="color:#FF6B52">{U['cta_eyebrow']}</p>
+<h2 class="disp" style="font-size:clamp(40px,5.4vw,84px);color:#fff;margin-top:18px">{U['cta_h']}</h2>
+<p class="lede" style="color:#CFCBC3;max-width:760px;margin-top:22px">{U['cta_lede']}</p>
 {lead_form_html()}
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:30px">
-<a class="btn btn-ghost" style="color:#fff" href="mailto:contact@lal10.com?subject=Production%20enquiry%20-%20The%20Manufacturing%20House">Or email contact@lal10.com</a>
+<a class="btn btn-ghost" style="color:#fff" href="mailto:contact@lal10.com?subject=Production%20enquiry%20-%20The%20Manufacturing%20House">{U['or_email']} contact@lal10.com</a>
 <a class="btn btn-ghost" style="color:#fff" href="{WA}" target="_blank" rel="noopener">WhatsApp +91 91671 06930</a>
 </div>
 </div>
 </section>'''
 
 
+CATS_EN = ['Shirts', 'Tops &amp; blouses', 'Dresses', 'T-shirts &amp; knits', 'Trousers &amp; bottoms', 'Jackets &amp; outerwear',
+           'Denim', 'Kidswear', 'Sportswear', 'Sleepwear &amp; loungewear', 'Soft-home', 'Craft / handloom']
+QTY = ['25–100', '100–500', '500–2,000', '2,000–10,000', '10,000+']
+
+
+def cat_options():
+    labels = U.get('cats') or CATS_EN
+    return ''.join('<option value="%s">%s</option>' % (en, lab) for en, lab in zip(CATS_EN, labels))
+
+
+def quick_form_html():
+    return f'''<div class="quick"><h2 class="h3">{U['quick_h']}</h2><p>{U['quick_p']}</p>
+<form class="lead lead-quick" novalidate aria-label="{esc(U['quick_h'])}"><div class="lead-fields"><div class="lead-grid">
+<label>{U['email']}<input name="email" type="email" autocomplete="email" required></label>
+<label>{U['country']}<select name="country" required><option value="">{U['choose_country']}</option></select></label>
+<label hidden>{U['other']}<input name="country_other"></label>
+<label>{U['making']}<select name="category"><option value="">{U['choose']}</option>{cat_options()}</select></label>
+<label>{U['units']}<select name="quantity"><option value="">{U['choose']}</option>{''.join('<option>%s</option>' % q for q in QTY)}</select></label>
+</div><label class="lead-hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="lead-err" role="alert" hidden></p><button type="submit" class="btn btn-red">{U['quick_btn']} {ARROW}</button>
+<p class="lead-note">{U['note']} <a href="privacy.html">{U['privacy']}</a>.</p></div><div class="lead-done" hidden></div></form></div>'''
+
+
 def lead_form_html():
-    cats = ['Shirts', 'Tops &amp; blouses', 'Dresses', 'T-shirts &amp; knits', 'Trousers &amp; bottoms', 'Jackets &amp; outerwear',
-            'Denim', 'Kidswear', 'Sportswear', 'Sleepwear &amp; loungewear', 'Soft-home', 'Craft / handloom', 'Several categories']
-    qty = ['25–100', '100–500', '500–2,000', '2,000–10,000', '10,000+']
+    qty = QTY
     opt = lambda xs: ''.join('<option>%s</option>' % x for x in xs)
-    return f'''<form class="lead" novalidate aria-label="Get a quote">
+    return f'''<form class="lead" novalidate aria-label="{esc(U['cta_eyebrow'])}">
 <div class="lead-fields">
 <div class="lead-grid">
-<label>Your name *<input name="name" autocomplete="name" required></label>
-<label>Brand / company<input name="company" autocomplete="organization"></label>
-<label>Work email *<input name="email" type="email" autocomplete="email" required></label>
-<label>Phone / WhatsApp<input name="phone" type="tel" autocomplete="tel"></label>
-<label>Country *<select name="country" required><option value="">Choose a country</option></select></label>
-<label hidden>Which country?<input name="country_other"></label>
-<label>What are you making?<select name="category"><option value="">Choose</option>{opt(cats)}</select></label>
-<label>Units per style<select name="quantity"><option value="">Choose</option>{opt(qty)}</select></label>
-<label>Target launch<input name="launch" placeholder="e.g. March 2027"></label>
+<label>{U['name']}<input name="name" autocomplete="name" required></label>
+<label>{U['company']}<input name="company" autocomplete="organization"></label>
+<label>{U['email']}<input name="email" type="email" autocomplete="email" required></label>
+<label>{U['phone']}<input name="phone" type="tel" autocomplete="tel"></label>
+<label>{U['country']}<select name="country" required><option value="">{U['choose_country']}</option></select></label>
+<label hidden>{U['other']}<input name="country_other"></label>
+<label>{U['making']}<select name="category"><option value="">{U['choose']}</option>{cat_options()}</select></label>
+<label>{U['units']}<select name="quantity"><option value="">{U['choose']}</option>{opt(qty)}</select></label>
+<label>{U['launch']}<input name="launch" placeholder="{esc(U['launch_ph'])}"></label>
 </div>
-<label class="lead-msg">Tell us about the order<textarea name="message" rows="3" placeholder="Styles, fabric, target price, FOB or landed, links to a tech pack or references"></textarea></label>
+<label class="lead-msg">{U['message']}<textarea name="message" rows="3" placeholder="{esc(U['message_ph'])}"></textarea></label>
 <label class="lead-hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
 <p class="lead-err" role="alert" hidden></p>
-<button type="submit" class="btn btn-red">Get costing, MOQ and a sampling slot {ARROW}</button>
-<p class="lead-note">A merchandiser replies within one working day. We use your details only to reply to this enquiry. <a href="privacy.html">Privacy</a>.</p>
+<button type="submit" class="btn btn-red">{U['submit']} {ARROW}</button>
+<p class="lead-note">{U['note']} <a href="privacy.html">{U['privacy']}</a>.</p>
 </div>
 <div class="lead-done" hidden></div>
 </form>'''
+
+
+def alternates_html(p, url):
+    alts = p.get('alternates') or [('en', url), ('x-default', url)]
+    return '\n'.join('<link rel="alternate" hreflang="%s" href="%s">' % a for a in alts)
+
+
+def html_attrs(p):
+    return 'lang="%s"%s' % (p.get('lang', 'en'), ' dir="rtl"' if p.get('dir') == 'rtl' else '')
 
 
 def head_html(p, url, graph, hero):
@@ -196,7 +278,7 @@ def head_html(p, url, graph, hero):
     kw = p.get('keywords', '')
     img = SITE + '/assets/images/' + hero
     return f'''<!doctype html>
-<html lang="en">
+<html {html_attrs(p)}>
 <head>
 <meta charset="utf-8">
 <title>{esc(title)}</title>
@@ -219,8 +301,7 @@ def head_html(p, url, graph, hero):
 {('<meta name="keywords" content="%s">' % esc(kw)) if kw else ''}
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <link rel="canonical" href="{url}">
-<link rel="alternate" hreflang="en" href="{url}">
-<link rel="alternate" hreflang="x-default" href="{url}">
+{alternates_html(p, url)}
 <meta name="author" content="The Manufacturing House by Lal10">
 <meta name="geo.region" content="IN-UP">
 <meta name="geo.placename" content="Noida, India">
@@ -231,7 +312,7 @@ def head_html(p, url, graph, hero):
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{img}">
 <meta property="og:image:alt" content="{esc(p.get('hero_alt', 'Garment production in The Manufacturing House network, India'))}">
-<meta property="og:locale" content="en_US">
+<meta property="og:locale" content="{p.get('locale', 'en_US')}">
 {('<meta property="article:published_time" content="%s">\n<meta property="article:modified_time" content="%s">' % (p.get('published', FIRST_PUBLISHED), UPDATED)) if p.get('type') == 'guide' else ''}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(title)}">
@@ -313,7 +394,7 @@ def graph_for(p, url, crumbs):
           'publisher': {'@id': ORG_ID}, 'inLanguage': 'en'},
          {'@type': p.get('webpage_type', 'WebPage'), '@id': url + '#webpage', 'url': url, 'name': p['title'],
           'description': p['desc'], 'isPartOf': {'@id': SITE + '/#website'}, 'about': {'@id': ORG_ID},
-          'inLanguage': 'en', 'datePublished': p.get('published', FIRST_PUBLISHED), 'dateModified': UPDATED,
+          'inLanguage': p.get('lang', 'en'), 'datePublished': p.get('published', FIRST_PUBLISHED), 'dateModified': UPDATED,
           'lastReviewed': UPDATED, 'reviewedBy': {'@id': ORG_ID},
           'primaryImageOfPage': {'@type': 'ImageObject', 'url': hero},
           'breadcrumb': {'@id': url + '#breadcrumb'},
@@ -324,11 +405,11 @@ def graph_for(p, url, crumbs):
     bc['@id'] = url + '#breadcrumb'
     g.append(bc)
     t = p.get('type')
-    if t in ('service', 'product', 'market', 'country'):
+    if t in ('service', 'product', 'market', 'country', 'lang'):
         svc = {'@type': 'Service', '@id': url + '#service', 'name': p['h1_plain'],
                'serviceType': p.get('service_type', p['nav']), 'description': strip_tags(p['answer']),
                'provider': {'@id': ORG_ID}, 'url': url, 'image': hero,
-               'areaServed': [{'@type': 'Country', 'name': a} for a in p['area']] if t == 'country' else p.get('area', ['United States', 'United Kingdom', 'European Union',
+               'areaServed': [{'@type': 'Country', 'name': a} for a in p['area']] if t in ('country', 'lang') else p.get('area', ['United States', 'United Kingdom', 'European Union',
                                             'Middle East', 'Japan', 'India']),
                'availableChannel': {'@type': 'ServiceChannel', 'serviceUrl': url,
                                     'servicePhone': '+91-91671-06930', 'availableLanguage': ['English', 'Hindi']}}
@@ -373,7 +454,7 @@ def graph_for(p, url, crumbs):
 
 def facts_html(facts):
     rows = ''.join('<tr><th scope="row">%s</th><td>%s</td></tr>' % (k, v) for k, v in facts)
-    return '<table class="facts"><caption class="mono">Key facts</caption><tbody>%s</tbody></table>' % rows
+    return '<table class="facts"><caption class="mono">%s</caption><tbody>%s</tbody></table>' % (U['key_facts'], rows)
 
 
 def takeaways_html(items):
@@ -399,21 +480,21 @@ def faqs_html(faqs):
                     % (' open' if i < 2 else '', esc(q), a if a.lstrip().startswith('<') else '<p>%s</p>' % a)
                     for i, (q, a) in enumerate(faqs))
     return ('<section class="sec" id="faq" aria-labelledby="faq-h"><div class="wrap narrow">'
-            '<p class="mono eyebrow">FAQ</p><h2 id="faq-h" class="disp h2">Questions buyers ask</h2>%s</div></section>' % items)
+            '<p class="mono eyebrow">%s</p><h2 id="faq-h" class="disp h2">%s</h2>%s</div></section>' % (U['faq_eyebrow'], U['faq_h'], items))
 
 
 def related_html(slugs):
     idx = page_index()
     cards = ''.join('<a class="rel" href="%s.html"><span class="mono">%s</span><strong>%s</strong><span>%s</span></a>'
-                    % (s, SECTION_LABEL[idx[s]['type']] if idx[s]['type'] != 'guide' else 'Guide',
+                    % (s, SECTION_LABEL.get(idx[s]['type'], 'Page') if idx[s]['type'] != 'guide' else 'Guide',
                        esc(idx[s]['nav']), esc(idx[s]['desc'][:120].rsplit(' ', 1)[0] + '…'))
                     for s in slugs if s in idx)
     extra = ('<a class="rel" href="manufacturing.html"><span class="mono">Process</span><strong>How production works</strong>'
              '<span>The 9-step order journey, FOCO model, compliance and specs.</span></a>'
              '<a class="rel" href="lookbook.html"><span class="mono">Lookbook</span><strong>Ready-to-customise styles</strong>'
              '<span>Menswear, womenswear, kidswear and sportswear you can put your label on.</span></a>')
-    return ('<section class="sec alt"><div class="wrap"><p class="mono eyebrow">Keep reading</p>'
-            '<h2 class="disp h2">Related pages</h2><div class="rels">%s%s</div></div></section>' % (cards, extra))
+    return ('<section class="sec alt"><div class="wrap"><p class="mono eyebrow">%s</p>'
+            '<h2 class="disp h2">%s</h2><div class="rels">%s%s</div></div></section>' % (U['keep'], U['related'], cards, extra))
 
 
 def body_html(p, crumbs):
@@ -425,7 +506,8 @@ def body_html(p, crumbs):
     active = SECTION_HUB.get(p.get('type'), p.get('active', ''))
     country = p['country']['slug'] if p.get('country') else ''
     return f'''<body{(' data-country="%s"' % country) if country else ''}>
-<script type="application/json" id="tmh-dest">{json.dumps(calc_data(), ensure_ascii=False)}</script>
+<script type="application/json" id="tmh-dest">{json.dumps(dest_data(), ensure_ascii=False)}</script>
+<script type="application/json" id="tmh-i18n">{json.dumps({k: U[k] for k in I18N_KEYS}, ensure_ascii=False)}</script>
 <a class="skip" href="#main">Skip to content</a>
 <div class="page">
 {header_html(active)}
@@ -437,16 +519,17 @@ def body_html(p, crumbs):
 <p class="mono eyebrow">{p['eyebrow']}</p>
 <h1 class="disp">{p['h1']}</h1>
 <p class="lede">{p['lede']}</p>
-<div class="hero-cta"><a href="#start" class="btn btn-red">Get a quote in 1 working day {ARROW}</a><a href="lookbook.html" class="btn btn-ghost" style="color:#fff">See the lookbook</a></div>
+<div class="hero-cta"><a href="#start" class="btn btn-red">{U['quote']} {ARROW}</a><a href="lookbook.html" class="btn btn-ghost" style="color:#fff">{U['lookbook']}</a></div>
 </div>
 </section>
 <main id="main">
 <section class="sec"><div class="wrap narrow">
-<div class="answer" role="note" aria-label="Short answer"><p class="mono">Short answer</p>{p['answer']}</div>
+<div class="answer" role="note" aria-label="{esc(U['short'])}"><p class="mono">{U['short']}</p>{p['answer']}</div>
 {takeaways_html(p.get('takeaways'))}
 {facts_html(p['facts']) if p.get('facts') else ''}
-<p class="upd mono">Updated {UPDATED_HUMAN} · By the merchandising team at The Manufacturing House (Lal10), Noida</p>
-{('<nav class="toc" aria-label="On this page"><p class="mono">On this page</p><ol>%s</ol></nav>' % toc) if len(p['sections']) > 2 else ''}
+<p class="upd mono">{U['updated']}</p>
+{('<nav class="toc" aria-label="%s"><p class="mono">%s</p><ol>%s</ol></nav>' % (esc(U['toc']), U['toc'], toc)) if len(p['sections']) > 2 else ''}
+{quick_form_html() if p.get('type') in ('service', 'product', 'market', 'country', 'lang') else ''}
 </div></section>
 {secs}
 {faqs_html(p['faqs']) if p.get('faqs') else ''}
@@ -461,11 +544,24 @@ def body_html(p, crumbs):
 '''
 
 
+def dest_data():
+    """Calculator / form destinations, with country names in the page language where known."""
+    d = calc_data()
+    for k, (n, _l) in (U.get('cnames') or {}).items():
+        if k in d:
+            d[k] = [n] + d[k][1:]
+    return d
+
+
 def write_page(p):
+    global U
+    U = p.get('ui', UI_EN)
     url = SITE + '/' + p['slug'] + '.html'
     t = p.get('type')
-    crumbs = [('Home', 'index.html')]
-    if t in SECTION_HUB and p['slug'] not in ('services', 'guides'):
+    crumbs = [(U['home'], 'index.html')]
+    if t == 'lang':
+        crumbs.append((U['countries'], 'clothing-manufacturer-by-country.html'))
+    elif t in SECTION_HUB and p['slug'] not in ('services', 'guides'):
         crumbs.append((SECTION_LABEL[t], SECTION_HUB[t]))
     crumbs.append((p['nav'], p['slug'] + '.html'))
     graph = graph_for(p, url, crumbs)
@@ -474,6 +570,7 @@ def write_page(p):
         out = out.replace(WA, 'https://wa.me/919167106930?text=' + urllib.parse.quote(p['wa_text']))
     with open(os.path.join(ROOT, p['slug'] + '.html'), 'w', encoding='utf-8', newline='\n') as f:
         f.write(out)
+    U = UI_EN
 
 
 # --------------------------------------------------------------------------- site files
@@ -544,7 +641,8 @@ def md(s):
 def write_llms(pages, hubs):
     head = open(os.path.join(HERE, 'llms_head.md'), encoding='utf-8').read().strip()
     groups = [('Services', SERVICE_PAGES), ('Products we manufacture', PRODUCT_PAGES),
-              ('Markets we ship to', MARKET_PAGES), ('Countries we ship to', COUNTRY_PAGES), ('Buyer guides', GUIDE_PAGES)]
+              ('Markets we ship to', MARKET_PAGES), ('Countries we ship to', COUNTRY_PAGES), ('Buyer guides', GUIDE_PAGES),
+              ('Pages in other languages', LANG_PAGES)]
     lines = [head, '', '## Core pages',
              '- [Home](%s/): overview, brands, capacity, FAQ' % SITE,
              '- [Manufacturing](%s/manufacturing.html): the 9-step order journey, FOCO model, compliance, specs, crafts, FAQ' % SITE,
@@ -612,6 +710,57 @@ def write_feed(guides):
            '%s</channel></rss>\n' % (SITE, SITE, rfc(UPDATED), ''.join(items)))
     with open(os.path.join(ROOT, 'feed.xml'), 'w', encoding='utf-8', newline='\n') as f:
         f.write(xml)
+
+
+LANG_HEROES = {'de': 'factory-onsite-2024-12.jpg', 'fr': 'po_dress.jpg', 'es': 'factory-onsite-2024-10.jpg',
+               'it': 'factory-onsite-2024-16.jpg', 'nl': 'factory-onsite-2024-11.jpg', 'pt': 'factory-onsite-2024-08.jpg',
+               'ar': 'factory-onsite-2024-17.jpg', 'he': 'factory-onsite-2024-14.jpg', 'ru': 'po_floor.jpg'}
+
+
+def build_lang_pages():
+    """One full landing page per language, from content_lang.LANGS."""
+    cinfo = {c['slug']: c for c in COUNTRIES}
+    for e in EXISTING:
+        k = e['slug'].replace('clothing-manufacturer-for-', '').replace('-brands', '')
+        cinfo[k] = dict(e, ports={'middle-east': 'Jebel Ali (Dubai)', 'us': 'US ports', 'uk': 'UK ports',
+                                  'japan': 'Tokyo, Yokohama, Osaka', 'european': 'EU ports'}.get(k, ''))
+    pages = []
+    for L in LANGS:
+        rows = []
+        for k, (cn, lab) in L['countries'].items():
+            c = cinfo[k]
+            rows.append('<tr><th>%s</th><td>%s</td><td>%d–%d %s</td><td>%s %s</td><td>%s</td></tr>'
+                        % (cn, c['ports'], c['sea'][0], c['sea'][1], L['weeks'], c['air'], L['days'], lab))
+        table = ('<div class="tbl"><table><thead><tr>%s</tr></thead><tbody>%s</tbody></table></div><p>%s</p>'
+                 % (''.join('<th>%s</th>' % h for h in L['ship_cols']), ''.join(rows), L['ship_note']))
+        cats = ''.join('<li><a href="%s.html">%s</a></li>' % (sl, lab) for sl, lab in zip(CAT_SLUGS, L['cats']))
+        steps = ''.join('<li><strong>%s.</strong> %s</li>' % st for st in L['steps'])
+        first = next(iter(L['countries']))
+        en_country = [k for k in L['countries'] if k in {c['slug'] for c in COUNTRIES}]
+        pages.append({
+            'slug': L['slug'], 'type': 'lang', 'lang': L['code'], 'dir': L['dir'], 'locale': L['locale'], 'ui': L['ui'],
+            'nav': L['native'], 'title': L['title'], 'desc': L['desc'], 'keywords': L['keywords'],
+            'hero': LANG_HEROES[L['code']], 'hero_alt': 'The Manufacturing House, India', 'eyebrow': L['eyebrow'],
+            'h1': L['h1'], 'h1_plain': L['h1_plain'], 'lede': L['lede'], 'answer': L['answer'], 'facts': L['facts'],
+            'service_type': L['h1_plain'], 'area': [cinfo[k]['name'].replace('the ', '') if 'name' in cinfo[k] else k
+                                                    for k in L['countries']],
+            'country': {'slug': first},
+            'sections': [(L['why_h'], '<ul>%s</ul>' % ''.join('<li>%s</li>' % w for w in L['why'])),
+                         (L['what_h'], '<ul>%s</ul>' % cats),
+                         (L['how_h'], '<ol>%s</ol>' % steps),
+                         (L['ship_h'], table),
+                         (L['rules_h'], '<ul>%s</ul>' % ''.join('<li>%s</li>' % r for r in L['rules'])),
+                         (L['calc_h'], '<div class="calc" data-calc="%s"></div>' % first)],
+            'faqs': L['faqs'],
+            'related': ['clothing-manufacturer-india-' + k for k in en_country][:2]
+                       + ['private-label-clothing-manufacturer-india', 'low-moq-clothing-manufacturer'],
+        })
+    alts = [(P['lang'], '%s/%s.html' % (SITE, P['slug'])) for P in pages]
+    alts += [('en', SITE + '/clothing-manufacturer-by-country.html'),
+             ('x-default', SITE + '/clothing-manufacturer-by-country.html')]
+    for P in pages:
+        P['alternates'] = alts
+    return pages, alts
 
 
 def privacy_page():
@@ -688,11 +837,25 @@ def write_404():
 
 def main():
     COUNTRY_PAGES[:] = build_country_pages(FACTS)
+    lp, alts = build_lang_pages()
+    LANG_PAGES[:] = lp
+    # link English country and market pages to their native-language page
+    idx = {p['slug']: p for p in COUNTRY_PAGES + MARKET_PAGES}
+    for L in LANGS:
+        for k in L['countries']:
+            slug = 'clothing-manufacturer-for-middle-east-brands' if k == 'middle-east' else 'clothing-manufacturer-india-' + k
+            if slug in idx and L['slug'] + '.html' not in idx[slug]['answer']:
+                idx[slug]['answer'] += ('<p class="langlink"><a href="%s.html" lang="%s" hreflang="%s">%s →</a></p>'
+                                        % (L['slug'], L['code'], L['code'], LANG_LINK[L['code']]))
     pages = all_pages()
     for p in pages:
         write_page(p)
     hubs = build_hubs(FACTS, SERVICE_PAGES, PRODUCT_PAGES, MARKET_PAGES, GUIDE_PAGES)
-    hubs += [country_hub(COUNTRY_PAGES), privacy_page()]
+    ch = country_hub(COUNTRY_PAGES)
+    ch['alternates'] = alts
+    ch['sections'].insert(0, ('Read in your language', '<p class="langs">%s</p>' % ' · '.join(
+        '<a href="%s.html" lang="%s" hreflang="%s">%s</a>' % (L['slug'], L['code'], L['code'], L['native']) for L in LANGS)))
+    hubs += [ch, privacy_page()]
     svc = next(h for h in hubs if h['slug'] == 'services')
     svc['sections'] = svc['sections'] + [('Countries we ship to', '<p>Pages for %d destination countries, with ports, transit, '
                                           'label rules and duty: <a href="clothing-manufacturer-by-country.html">see every country</a>.</p>'
@@ -701,6 +864,7 @@ def main():
         write_page(p)
     extra = [(p, '0.8', 'monthly') for p in SERVICE_PAGES + PRODUCT_PAGES]
     extra += [(p, '0.7', 'monthly') for p in MARKET_PAGES + GUIDE_PAGES + COUNTRY_PAGES]
+    extra += [(p, '0.8', 'monthly') for p in LANG_PAGES]
     extra += [(p, p.get('priority', '0.7'), 'monthly') for p in hubs]
     write_sitemap(extra)
     write_llms(pages, hubs)
