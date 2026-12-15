@@ -35,7 +35,7 @@ Notes for the developer
   - The "Start a project" brief opens the visitor's email app with a pre-filled message to
     contact@lal10.com. The tech-pack file is not uploaded anywhere; the visitor attaches it to that
     email. Connect a form service or backend if you want uploads to come in directly.
-  - Contact links use contact@lal10.com and WhatsApp +91 96674 05701.
+  - Contact links use contact@lal10.com and WhatsApp +91 91671 06930.
 
 
 Image credits and licences

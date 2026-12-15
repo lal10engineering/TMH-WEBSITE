@@ -26,7 +26,7 @@ SITE = 'https://themanufacturinghouse.com'
 UPDATED = '2026-12-09'
 UPDATED_HUMAN = '9 December 2026'
 ORG_ID = SITE + '/#org'
-WA = ('https://wa.me/919667405701?text=Hi%20The%20Manufacturing%20House%2C%20I%27d%20'
+WA = ('https://wa.me/919167106930?text=Hi%20The%20Manufacturing%20House%2C%20I%27d%20'
       'like%20to%20discuss%20a%20production%20order.')
 
 FACTS = {
@@ -39,7 +39,7 @@ FACTS = {
     'livelihoods': '40,000+',
     'founded': '2017',
     'email': 'contact@lal10.com',
-    'wa': '+91 96674 05701',
+    'wa': '+91 91671 06930',
 }
 
 ARROW = ('<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
@@ -119,7 +119,7 @@ def footer_html():
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:40px;border-top:1px solid rgba(255,255,255,.16);padding-top:44px;font-size:15px;line-height:1.6">
 <div style="display:flex;flex-direction:column;gap:14px"><img src="assets/images/logo.png" alt="Lal10" loading="lazy" style="height:64px;width:auto;align-self:flex-start"><span style="color:#A9A59C">The Manufacturing House is operated by Bhagwandas Retail Pvt Ltd (Lal10). Fair Trade certified.</span></div>
 <div style="display:flex;flex-direction:column;gap:10px"><span class="mono" style="color:#A9A59C">Explore</span>{nav}</div>
-<div style="display:flex;flex-direction:column;gap:10px"><span class="mono" style="color:#A9A59C">Talk to us</span><a href="mailto:contact@lal10.com" style="color:#fff;text-decoration:none">contact@lal10.com</a><a href="{WA}" target="_blank" rel="noopener" style="color:#fff;text-decoration:none">WhatsApp +91 96674 05701</a><a href="tel:+918586069646" style="color:#fff;text-decoration:none">+91 85860 69646</a></div>
+<div style="display:flex;flex-direction:column;gap:10px"><span class="mono" style="color:#A9A59C">Talk to us</span><a href="mailto:contact@lal10.com" style="color:#fff;text-decoration:none">contact@lal10.com</a><a href="{WA}" target="_blank" rel="noopener" style="color:#fff;text-decoration:none">WhatsApp +91 91671 06930</a><a href="tel:+918890584844" style="color:#fff;text-decoration:none">+91 88905 84844</a></div>
 <div style="display:flex;flex-direction:column;gap:10px"><span class="mono" style="color:#A9A59C">Offices</span><span>India (HQ, Noida) · United States · Japan</span><span class="mono" style="color:#A9A59C;margin-top:8px">Network compliance</span><span style="display:flex;flex-wrap:wrap;gap:6px">{certs}</span></div>
 </div>
 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px"><p class="mono" style="margin:0;color:#A9A59C;font-size:11px">© 2026 The Manufacturing House · themanufacturinghouse.com</p><p class="mono" style="margin:0;color:#A9A59C;font-size:11px">Made in India. Worn everywhere.</p></div>
@@ -135,7 +135,7 @@ def cta_html():
 <p class="lede" style="color:#CFCBC3;max-width:760px;margin-top:22px">Send a tech pack, a reference garment or just a target price. A merchandiser replies within one working day with costing, MOQ and a sampling slot. Low MOQs {FACTS['moq']}.</p>
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:30px">
 <a class="btn btn-red" href="mailto:contact@lal10.com?subject=Production%20enquiry%20-%20The%20Manufacturing%20House">Email contact@lal10.com {ARROW}</a>
-<a class="btn btn-ghost" style="color:#fff" href="{WA}" target="_blank" rel="noopener">WhatsApp +91 96674 05701</a>
+<a class="btn btn-ghost" style="color:#fff" href="{WA}" target="_blank" rel="noopener">WhatsApp +91 91671 06930</a>
 <a class="btn btn-ghost" style="color:#fff" href="index.html#start">Fill the 4-step brief</a>
 </div>
 </div>
@@ -202,7 +202,7 @@ def org_ref():
             'alternateName': ['The Manufacturing House by Lal10', 'Lal10'],
             'legalName': 'Bhagwandas Retail Pvt Ltd', 'url': SITE + '/',
             'logo': SITE + '/assets/images/logo.png', 'email': FACTS['email'],
-            'telephone': '+91-96674-05701', 'foundingDate': FACTS['founded'],
+            'telephone': '+91-91671-06930', 'foundingDate': FACTS['founded'],
             'address': {'@type': 'PostalAddress', 'addressLocality': 'Noida',
                         'addressRegion': 'Uttar Pradesh', 'addressCountry': 'IN'},
             'sameAs': ['https://lal10.com']}
@@ -244,7 +244,7 @@ def graph_for(p, url, crumbs):
                'areaServed': p.get('area', ['United States', 'United Kingdom', 'European Union',
                                             'Middle East', 'Japan', 'India']),
                'availableChannel': {'@type': 'ServiceChannel', 'serviceUrl': url,
-                                    'servicePhone': '+91-96674-05701', 'availableLanguage': ['English', 'Hindi']}}
+                                    'servicePhone': '+91-91671-06930', 'availableLanguage': ['English', 'Hindi']}}
         if p.get('offers'):
             svc['hasOfferCatalog'] = {'@type': 'OfferCatalog', 'name': p['nav'], 'itemListElement': [
                 {'@type': 'Offer', 'itemOffered': {'@type': 'Service', 'name': o}} for o in p['offers']]}
