@@ -72,7 +72,7 @@ PAGES = [
   ('Do I need a tech pack to manufacture clothing?', 'You need one before bulk, but you don’t need to make it yourself. Designers can build it from a sketch or reference garment.'),
   ('Is it safe to manufacture clothing in India?', 'Choose a manufacturer with audited factories (BSCI, WRAP, SMETA), clear contracts, sample approval before bulk and a QC report before shipment. Paying against an approved PP sample and inspection reduces risk.'),
  ],
- 'related': ['guide-how-to-choose-clothing-manufacturer-india', 'guide-tech-pack', 'garment-sampling-tech-pack-development', 'private-label-clothing-manufacturer-india'],
+ 'related': ['guide-garment-production-lead-times', 'guide-how-to-choose-clothing-manufacturer-india', 'guide-tech-pack', 'guide-start-a-clothing-brand'],
 },
 # ---------------------------------------------------------------------------
 {
@@ -115,7 +115,7 @@ PAGES = [
   ('Is a buying house cheaper than going direct to a factory?', 'Not always. A buying house adds a fee but can save cost through better factory matching, fewer quality failures and less management time. Compare total landed cost and risk, not just unit price.'),
   ('Is The Manufacturing House a buying house?', 'It works as both a buying house and a manufacturer: it sources and inspects like a buying house and designs, samples and produces through its own FOCO network of 180+ certified factories.'),
  ],
- 'related': ['apparel-buying-house-india', 'guide-how-to-choose-clothing-manufacturer-india', 'guide-how-to-manufacture-clothing-in-india', 'full-package-cmt-garment-production-india'],
+ 'related': ['apparel-buying-house-india', 'guide-how-to-choose-clothing-manufacturer-india', 'guide-garment-manufacturing-hubs-india', 'guide-india-vs-china-bangladesh-vietnam'],
 },
 # ---------------------------------------------------------------------------
 {
@@ -237,7 +237,7 @@ PAGES = [
   ('What file format should a tech pack be in?', 'PDF for sharing, with editable source files (Illustrator for flats and artwork, Excel for measurements and BOM).'),
   ('Who owns the tech pack?', 'The brand normally owns tech packs developed for its exclusive designs; confirm this in your supply agreement.'),
  ],
- 'related': ['garment-sampling-tech-pack-development', 'guide-how-to-manufacture-clothing-in-india', 'private-label-clothing-manufacturer-india', 'glossary'],
+ 'related': ['garment-sampling-tech-pack-development', 'guide-how-to-manufacture-clothing-in-india', 'guide-fabric-types-gsm', 'guide-garment-quality-inspection-aql'],
 },
 # ---------------------------------------------------------------------------
 {
@@ -324,7 +324,7 @@ PAGES = [
   ('How do I find a reliable clothing manufacturer in India?', 'Shortlist manufacturers that already make your category for named brands, check their current audits, order a sample of your own style, confirm the QC process in writing and start with a small order.'),
   ('Should I visit the factory?', 'If you can, yes. If not, ask for a video walkthrough, audit reports and references. The Manufacturing House welcomes brand visits to its Noida headquarters and sampling unit.'),
  ],
- 'related': ['guide-buying-house-vs-manufacturer', 'guide-garment-certifications', 'apparel-buying-house-india', 'guide-how-to-manufacture-clothing-in-india'],
+ 'related': ['guide-garment-quality-inspection-aql', 'guide-india-vs-china-bangladesh-vietnam', 'guide-buying-house-vs-manufacturer', 'guide-garment-certifications'],
 },
 # ---------------------------------------------------------------------------
 {
@@ -367,6 +367,6 @@ PAGES = [
   ('Is it cheaper to manufacture clothing in India?', 'India is cost-competitive, especially for cotton, woven fashion, embroidery and handloom, because fabric is made close to the factory. Compare landed cost, quality and lead time rather than unit price alone.'),
   ('How can I reduce my garment cost?', 'Use stock fabrics, simplify construction, cut colourways, use standard trims and order in larger quantities once a style is proven.'),
  ],
- 'related': ['guide-fob-vs-landed-incoterms', 'guide-garment-moq', 'full-package-cmt-garment-production-india', 'low-moq-clothing-manufacturer'],
+ 'related': ['guide-fob-vs-landed-incoterms', 'guide-garment-moq', 'guide-fabric-types-gsm', 'guide-india-vs-china-bangladesh-vietnam'],
 },
 ]

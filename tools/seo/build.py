@@ -21,10 +21,21 @@ from content_products import PAGES as PRODUCT_PAGES  # noqa: E402
 from content_markets import PAGES as MARKET_PAGES  # noqa: E402
 from content_guides import PAGES as GUIDE_PAGES  # noqa: E402
 from content_hubs import build_hubs  # noqa: E402
+from content_more import GUIDES as MORE_GUIDES, PRODUCTS as MORE_PRODUCTS  # noqa: E402
+
+from content_more2 import (GUIDES as MORE_GUIDES2, PRODUCTS as MORE_PRODUCTS2,  # noqa: E402
+                           SRC as SOURCES, SOURCES_FOR)
+
+PRODUCT_PAGES = PRODUCT_PAGES + MORE_PRODUCTS + MORE_PRODUCTS2
+GUIDE_PAGES = GUIDE_PAGES + MORE_GUIDES + MORE_GUIDES2
+for _p in PRODUCT_PAGES + GUIDE_PAGES + SERVICE_PAGES + MARKET_PAGES:
+    if _p['slug'] in SOURCES_FOR and not _p.get('sources'):
+        _p['sources'] = SOURCES_FOR[_p['slug']]
 
 SITE = 'https://themanufacturinghouse.com'
-UPDATED = '2026-12-09'
-UPDATED_HUMAN = '9 December 2026'
+UPDATED = '2026-12-15'
+UPDATED_HUMAN = '15 December 2026'
+FIRST_PUBLISHED = '2026-12-09'
 ORG_ID = SITE + '/#org'
 WA = ('https://wa.me/919167106930?text=Hi%20The%20Manufacturing%20House%2C%20I%27d%20'
       'like%20to%20discuss%20a%20production%20order.')
@@ -182,12 +193,13 @@ def head_html(p, url, graph, hero):
 <meta property="og:image" content="{img}">
 <meta property="og:image:alt" content="{esc(p.get('hero_alt', 'Garment production in The Manufacturing House network, India'))}">
 <meta property="og:locale" content="en_US">
-{('<meta property="article:modified_time" content="%s">' % UPDATED) if p.get('type') == 'guide' else ''}
+{('<meta property="article:published_time" content="%s">\n<meta property="article:modified_time" content="%s">' % (p.get('published', FIRST_PUBLISHED), UPDATED)) if p.get('type') == 'guide' else ''}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{img}">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="alternate" type="application/rss+xml" title="The Manufacturing House: buyer guides" href="/feed.xml">
 <script type="application/ld+json">
 {json.dumps(graph, indent=1, ensure_ascii=False)}
 </script>
@@ -197,6 +209,16 @@ def head_html(p, url, graph, hero):
 
 # --------------------------------------------------------------------------- schema
 
+FOUNDERS = [
+    {'@type': 'Person', '@id': SITE + '/team.html#maneet-gohil', 'name': 'Maneet Gohil',
+     'jobTitle': 'CEO & Co-Founder', 'worksFor': {'@id': ORG_ID}, 'sameAs': 'https://www.linkedin.com/in/maneetgohil/'},
+    {'@type': 'Person', '@id': SITE + '/team.html#sanchit-govil', 'name': 'Sanchit Govil',
+     'jobTitle': 'COO & Co-Founder', 'worksFor': {'@id': ORG_ID}, 'sameAs': 'https://www.linkedin.com/in/sanchitgovil/'},
+    {'@type': 'Person', '@id': SITE + '/team.html#albin-jose', 'name': 'Albin Jose',
+     'jobTitle': 'CPO & Co-Founder', 'worksFor': {'@id': ORG_ID}, 'sameAs': 'https://www.linkedin.com/in/albin-anto-jose/'},
+]
+
+
 def org_ref():
     return {'@type': 'Organization', '@id': ORG_ID, 'name': 'The Manufacturing House',
             'alternateName': ['The Manufacturing House by Lal10', 'Lal10'],
@@ -205,6 +227,25 @@ def org_ref():
             'telephone': '+91-91671-06930', 'foundingDate': FACTS['founded'],
             'address': {'@type': 'PostalAddress', 'addressLocality': 'Noida',
                         'addressRegion': 'Uttar Pradesh', 'addressCountry': 'IN'},
+            'description': ('The Manufacturing House by Lal10 is a garment manufacturer and buying house in India. '
+                            'It runs 180+ certified MSME garment factories as one accountable operation, taking '
+                            'fashion brands, retailers and marketplaces from design and sampling to bulk production '
+                            'and FOB or landed shipping.'),
+            'slogan': 'Made in India. Worn everywhere.',
+            'image': SITE + '/assets/images/factory-onsite-2024-12.jpg',
+            'areaServed': ['United States', 'United Kingdom', 'European Union', 'Middle East', 'Japan', 'India'],
+            'contactPoint': [{'@type': 'ContactPoint', 'contactType': 'sales', 'email': FACTS['email'],
+                              'telephone': '+91-91671-06930', 'availableLanguage': ['English', 'Hindi'],
+                              'areaServed': 'Worldwide'}],
+            'founder': FOUNDERS,
+            'award': ['Forbes Asia 30 Under 30 2020', 'Forbes India 30 Under 30',
+                      'Entrepreneur India 35 Under 35 2021', 'ET Power of Ideas winner'],
+            'hasCredential': [{'@type': 'EducationalOccupationalCredential', 'name': 'Fair Trade certified'}],
+            'knowsAbout': ['Garment manufacturing', 'Apparel sourcing', 'Buying house services',
+                           'Private label clothing', 'Low MOQ clothing production', 'Cut-make-trim (CMT)',
+                           'Tech packs and sampling', 'Garment quality inspection (AQL)',
+                           'Sustainable fashion manufacturing', 'Handloom and Indian craft textiles',
+                           'Home textiles'],
             'sameAs': ['https://lal10.com']}
 
 
@@ -220,6 +261,12 @@ def faq_schema(url, faqs):
         for q, a in faqs]}
 
 
+def word_count(p):
+    txt = ' '.join([p['answer']] + [h + ' ' + b for h, b in p['sections']]
+                   + [q + ' ' + a for q, a in p.get('faqs', [])] + p.get('takeaways', []))
+    return len(strip_tags(txt).split())
+
+
 def graph_for(p, url, crumbs):
     hero = SITE + '/assets/images/' + p['hero']
     g = [org_ref(),
@@ -227,10 +274,11 @@ def graph_for(p, url, crumbs):
           'publisher': {'@id': ORG_ID}, 'inLanguage': 'en'},
          {'@type': p.get('webpage_type', 'WebPage'), '@id': url + '#webpage', 'url': url, 'name': p['title'],
           'description': p['desc'], 'isPartOf': {'@id': SITE + '/#website'}, 'about': {'@id': ORG_ID},
-          'inLanguage': 'en', 'dateModified': UPDATED,
+          'inLanguage': 'en', 'datePublished': p.get('published', FIRST_PUBLISHED), 'dateModified': UPDATED,
+          'lastReviewed': UPDATED, 'reviewedBy': {'@id': ORG_ID},
           'primaryImageOfPage': {'@type': 'ImageObject', 'url': hero},
           'breadcrumb': {'@id': url + '#breadcrumb'},
-          'speakable': {'@type': 'SpeakableSpecification', 'cssSelector': ['h1', '.answer']}}]
+          'speakable': {'@type': 'SpeakableSpecification', 'cssSelector': ['h1', '.answer', '.kt']}}]
     if p.get('faq_all'):
         g[-1]['mainEntity'] = faq_schema(url, p['faq_all'])['mainEntity']
     bc = breadcrumb(crumbs)
@@ -251,10 +299,18 @@ def graph_for(p, url, crumbs):
         g.append(svc)
     if t == 'guide':
         g.append({'@type': 'Article', '@id': url + '#article', 'headline': p['h1_plain'][:110],
-                  'description': p['desc'], 'image': hero, 'datePublished': UPDATED, 'dateModified': UPDATED,
+                  'description': p['desc'], 'image': hero,
+                  'datePublished': p.get('published', FIRST_PUBLISHED), 'dateModified': UPDATED,
                   'author': {'@id': ORG_ID}, 'publisher': {'@id': ORG_ID},
                   'mainEntityOfPage': {'@id': url + '#webpage'}, 'inLanguage': 'en',
-                  'about': p.get('about', [])})
+                  'articleSection': 'Buyer guides', 'isAccessibleForFree': True,
+                  'copyrightHolder': {'@id': ORG_ID}, 'copyrightYear': UPDATED[:4],
+                  'keywords': p.get('keywords', ''), 'wordCount': word_count(p),
+                  'about': [{'@type': 'Thing', 'name': a} for a in p.get('about', [])]})
+    if p.get('sources'):
+        cites = [{'@type': 'CreativeWork', 'name': SOURCES[k][0], 'url': SOURCES[k][1]} for k in p['sources']]
+        target = next((n for n in g if n['@type'] == 'Article'), g[2])
+        target['citation'] = cites
     if p.get('howto'):
         h = p['howto']
         g.append({'@type': 'HowTo', '@id': url + '#howto', 'name': h['name'],
@@ -279,6 +335,24 @@ def graph_for(p, url, crumbs):
 def facts_html(facts):
     rows = ''.join('<tr><th scope="row">%s</th><td>%s</td></tr>' % (k, v) for k, v in facts)
     return '<table class="facts"><caption class="mono">Key facts</caption><tbody>%s</tbody></table>' % rows
+
+
+def takeaways_html(items):
+    if not items:
+        return ''
+    return ('<div class="kt" aria-label="Key takeaways"><p class="mono">Key takeaways</p><ul>%s</ul></div>'
+            % ''.join('<li>%s</li>' % esc(t) for t in items))
+
+
+def sources_html(keys):
+    if not keys:
+        return ''
+    items = ''.join('<li><a href="%s" target="_blank" rel="noopener">%s</a></li>' % (SOURCES[k][1], esc(SOURCES[k][0]))
+                    for k in keys)
+    return ('<section class="sec" aria-labelledby="src-h"><div class="wrap narrow"><p class="mono eyebrow">References</p>'
+            '<h2 id="src-h" class="disp h2">Sources and standards</h2><ul class="src">%s</ul>'
+            '<p class="upd mono">Rules and standards change. Check the current version with the issuing body.</p>'
+            '</div></section>' % items)
 
 
 def faqs_html(faqs):
@@ -328,12 +402,14 @@ def body_html(p, crumbs):
 <main id="main">
 <section class="sec"><div class="wrap narrow">
 <div class="answer" role="note" aria-label="Short answer"><p class="mono">Short answer</p>{p['answer']}</div>
+{takeaways_html(p.get('takeaways'))}
 {facts_html(p['facts']) if p.get('facts') else ''}
 <p class="upd mono">Updated {UPDATED_HUMAN} · By the merchandising team at The Manufacturing House (Lal10), Noida</p>
 {('<nav class="toc" aria-label="On this page"><p class="mono">On this page</p><ol>%s</ol></nav>' % toc) if len(p['sections']) > 2 else ''}
 </div></section>
 {secs}
 {faqs_html(p['faqs']) if p.get('faqs') else ''}
+{sources_html(p.get('sources'))}
 {related_html(p.get('related', []))}
 {cta_html()}
 </main>
@@ -367,6 +443,24 @@ CORE = [('', '1.0', 'weekly', 'factory-onsite-2024-12.jpg', 'Garment manufacture
         ('investors.html', '0.6', 'monthly', 'p_tour.jpg', 'Investors')]
 
 
+SKIP_IMG = ('logo', 'favicon', 'icon-', 'apple-touch', 'cert_', 'aw', 'lg_', 'bl_', 'in0', 'in1', 'iv', 'f_', 'pl')
+
+
+def page_images(fname):
+    """Content photos on a built page with descriptive alt text, for the image sitemap."""
+    path = os.path.join(ROOT, fname)
+    if not os.path.exists(path):
+        return []
+    s = open(path, encoding='utf-8').read()
+    out, seen = [], set()
+    for f, alt in re.findall(r'<img[^>]*?src="assets/images/([^"]+\.(?:jpg|png))"[^>]*?alt="([^"]{6,})"', s):
+        if f in seen or f.startswith(SKIP_IMG):
+            continue
+        seen.add(f)
+        out.append((f, html.unescape(alt)))
+    return out
+
+
 def write_sitemap(extra):
     rows = []
     for path, pr, cf, img, cap in CORE:
@@ -377,9 +471,11 @@ def write_sitemap(extra):
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
            'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
     for path, pr, cf, img, cap in rows:
-        xml.append('  <url><loc>%s/%s</loc><lastmod>%s</lastmod><changefreq>%s</changefreq><priority>%s</priority>'
-                   '<image:image><image:loc>%s/assets/images/%s</image:loc><image:title>%s</image:title></image:image></url>'
-                   % (SITE, path, UPDATED, cf, pr, SITE, img, esc(cap)))
+        imgs = [(img, cap)] + [i for i in page_images(path or 'index.html') if i[0] != img]
+        tags = ''.join('<image:image><image:loc>%s/assets/images/%s</image:loc><image:title>%s</image:title></image:image>'
+                       % (SITE, f, esc(c)) for f, c in imgs[:30])
+        xml.append('  <url><loc>%s/%s</loc><lastmod>%s</lastmod><changefreq>%s</changefreq><priority>%s</priority>%s</url>'
+                   % (SITE, path, UPDATED, cf, pr, tags))
     xml.append('</urlset>')
     with open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8', newline='\n') as f:
         f.write('\n'.join(xml) + '\n')
@@ -431,16 +527,45 @@ def write_llms(pages, hubs):
     for p in pages + hubs:
         full += ['', '---', '', '# ' + p['h1_plain'], 'URL: %s/%s.html' % (SITE, p['slug']), '',
                  '> ' + strip_tags(p['answer'])]
+        if p.get('takeaways'):
+            full += ['', 'Key takeaways:'] + ['- ' + t for t in p['takeaways']]
         if p.get('facts'):
             full += [''] + ['- %s: %s' % (strip_tags(k), strip_tags(v)) for k, v in p['facts']]
         for h, b in p['sections']:
             full += ['', '## ' + strip_tags(h), '', md(b)]
+        if p.get('sources'):
+            full += ['', '## Sources'] + ['- [%s](%s)' % SOURCES[k] for k in p['sources']]
         if p.get('faqs'):
             full += ['', '## FAQ']
             for q, a in p['faqs']:
                 full += ['', '### ' + q, strip_tags(a)]
     with open(os.path.join(ROOT, 'llms-full.txt'), 'w', encoding='utf-8', newline='\n') as f:
         f.write('\n'.join(full) + '\n')
+
+
+def write_feed(guides):
+    """RSS 2.0 feed of the buyer guides, so feed readers, aggregators and AI
+    crawlers that follow feeds pick up new guides quickly."""
+    from email.utils import format_datetime
+    from datetime import datetime, timezone
+
+    def rfc(d):
+        return format_datetime(datetime.strptime(d, '%Y-%m-%d').replace(hour=9, tzinfo=timezone.utc))
+    items = []
+    for p in sorted(guides, key=lambda g: g.get('published', FIRST_PUBLISHED), reverse=True):
+        u = '%s/%s.html' % (SITE, p['slug'])
+        items.append('<item><title>%s</title><link>%s</link><guid isPermaLink="true">%s</guid>'
+                     '<pubDate>%s</pubDate><description>%s</description></item>'
+                     % (esc(p['h1_plain']), u, u, rfc(p.get('published', FIRST_PUBLISHED)),
+                        esc(strip_tags(p['answer']))))
+    xml = ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">'
+           '<channel><title>The Manufacturing House: buyer guides</title><link>%s/guides.html</link>'
+           '<atom:link href="%s/feed.xml" rel="self" type="application/rss+xml"/>'
+           '<description>Guides to sourcing and manufacturing clothing in India, from the merchandising team at '
+           'The Manufacturing House by Lal10.</description><language>en</language><lastBuildDate>%s</lastBuildDate>'
+           '%s</channel></rss>\n' % (SITE, SITE, rfc(UPDATED), ''.join(items)))
+    with open(os.path.join(ROOT, 'feed.xml'), 'w', encoding='utf-8', newline='\n') as f:
+        f.write(xml)
 
 
 def write_404():
@@ -492,9 +617,10 @@ def main():
     write_sitemap(extra)
     write_llms(pages, hubs)
     write_404()
+    write_feed(GUIDE_PAGES)
     with open(os.path.join(HERE, 'footer_links.html'), 'w', encoding='utf-8', newline='\n') as f:
         f.write(footer_links_html())
-    print('built %d pages + %d hubs, sitemap, llms.txt, llms-full.txt' % (len(pages), len(hubs)))
+    print('built %d pages + %d hubs, sitemap, feed.xml, llms.txt, llms-full.txt' % (len(pages), len(hubs)))
 
 
 if __name__ == '__main__':

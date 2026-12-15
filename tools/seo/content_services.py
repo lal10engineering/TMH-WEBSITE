@@ -139,7 +139,7 @@ PAGES = [
  'nav': 'Apparel buying house in India',
  'service_type': 'Apparel buying house and sourcing agent services',
  'title': 'Apparel Buying House in India | Sourcing Agent + Manufacturer | The Manufacturing House',
- 'desc': 'A buying house in India that also manufactures: sourcing, costing, sampling, production follow-up and QC across 180+ certified factories, with one PO and one invoice.',
+ 'desc': 'A buying house in India that also manufactures: sourcing, costing, sampling, follow-up and QC across 180+ certified factories, with one PO and one invoice.',
  'keywords': 'buying house India, apparel buying house India, garment sourcing agent India, clothing sourcing company India, buying agent Noida Delhi NCR',
  'hero': 'factory-onsite-2024-03.jpg', 'hero_alt': 'A brand team reviewing a sample jacket during a brief',
  'eyebrow': 'Buying house · Sourcing agent · India',

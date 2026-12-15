@@ -59,7 +59,7 @@ PAGES = [
  'nav': 'Dress & womenswear manufacturer',
  'service_type': 'Dress and womenswear manufacturing',
  'title': 'Dress Manufacturer in India | Womenswear Dresses, Tops & Co-ords | The Manufacturing House',
- 'desc': 'Womenswear and dress manufacturer in India: maxi, midi and mini dresses, tops, blouses and co-ords in cotton, viscose, rayon and georgette, for Primark, Leota and more.',
+ 'desc': 'Womenswear and dress manufacturer in India: maxi, midi and mini dresses, tops, blouses and co-ords in cotton, viscose and georgette, for Primark, Leota and more.',
  'keywords': 'dress manufacturer India, womenswear manufacturer India, ladies garment manufacturer India, women clothing manufacturer India, maxi dress manufacturer, blouse manufacturer India',
  'hero': 'factory-onsite-2024-08.jpg', 'hero_alt': 'Operators on a sewing line, with green line flags above each machine',
  'eyebrow': 'Dresses · Tops · Co-ords',

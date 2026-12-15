@@ -47,6 +47,12 @@ img,video{display:block;max-width:100%}
 .answer{border-left:4px solid #B3261E;background:#fff;padding:24px 28px;margin:0 0 30px;box-shadow:0 18px 40px -30px rgba(0,0,0,.4)}
 .answer .mono{color:#B3261E;margin:0 0 10px;font-size:11px}
 .answer p{font-size:19px;line-height:1.6;margin:0}
+.kt{background:#F4F1EA;border:1px solid #E2DDD2;padding:20px 26px;margin:0 0 30px}
+.kt .mono{color:#B3261E;margin:0 0 8px;font-size:11px}
+.kt ul{margin:0;padding-left:20px}
+.kt li{font-size:16px;line-height:1.55;margin:6px 0}
+.src{padding-left:20px}
+.src li{margin:6px 0}
 .upd{color:#6E6A62;font-size:10.5px;margin:22px 0 0}
 
 table{width:100%;border-collapse:collapse;margin:8px 0 22px;background:#fff;font-size:15.5px}

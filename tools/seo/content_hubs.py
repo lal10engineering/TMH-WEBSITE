@@ -1,4 +1,6 @@
 """Hub pages: Services, Guides, FAQ, Glossary, Contact."""
+from content_more import TERMS_MORE
+from content_more2 import TERMS_MORE as TERMS_MORE2
 
 HOME_FAQS = [
     ('What is The Manufacturing House?', 'The Manufacturing House is a garment manufacturer and buying house in India, run by Lal10 (Bhagwandas Retail Pvt Ltd) from its headquarters in Noida. It operates 180+ certified MSME garment factories as one accountable operation, so fashion brands, retailers and marketplaces get one merchandiser, one price and one ship date from design to delivery.'),
@@ -51,6 +53,8 @@ TERMS = [
     ('Yarn-dyed', 'Fabric woven from yarns dyed before weaving, used for checks and stripes.'),
 ]
 
+TERMS = sorted(TERMS + TERMS_MORE + TERMS_MORE2, key=lambda t: t[0].lower())
+
 
 def build_hubs(FACTS, services, products, markets, guides):
     def cards(ps):
@@ -95,12 +99,12 @@ def build_hubs(FACTS, services, products, markets, guides):
          'slug': 'guides', 'active': 'guides.html', 'priority': '0.8',
          'nav': 'Guides', 'webpage_type': 'CollectionPage',
          'title': 'Guides to Sourcing Clothing from India | The Manufacturing House',
-         'desc': 'Practical guides for brands sourcing clothing from India: the production process, tech packs, MOQs, costing, certifications, Incoterms and choosing a manufacturer.',
+         'desc': 'Guides for brands sourcing clothing from India: production steps, lead times, AQL, fabric GSM, MOQs, costing, certifications, Incoterms and country comparisons.',
          'keywords': 'clothing sourcing guide India, garment manufacturing guide, apparel sourcing guide',
          'hero': 'p_review.jpg', 'hero_alt': 'Line review with the design team',
          'eyebrow': 'Guides', 'h1': 'Guides to sourcing clothing from India.', 'h1_plain': 'Guides to sourcing clothing from India',
          'lede': 'Written by the merchandising team that runs orders every day: plain answers to the questions brands ask before their first order.',
-         'answer': '<p>These guides explain how clothing is made and sourced in India: the 9-step production process, tech packs, MOQs, costing, certifications, FOB versus landed shipping, buying houses versus manufacturers and how to vet a supplier. Each starts with a short answer, then goes into the detail.</p>',
+         'answer': '<p>These guides explain how clothing is made and sourced in India: the 9-step production process, lead times, quality inspection and AQL, fabrics and GSM, tech packs, MOQs, costing, certifications, FOB versus landed shipping, buying houses versus manufacturers, India’s manufacturing hubs, how India compares with China, Bangladesh and Vietnam, and how to start a clothing brand. Each starts with a short answer, then goes into the detail.</p>',
          'itemlist_name': 'Sourcing guides',
          'itemlist': [(p['nav'], p['slug'] + '.html') for p in guides] + [('Glossary', 'glossary.html'), ('FAQ', 'faq.html')],
          'sections': [('All guides', cards(guides)),
@@ -122,13 +126,13 @@ def build_hubs(FACTS, services, products, markets, guides):
         {
          'slug': 'glossary', 'active': '', 'priority': '0.6',
          'nav': 'Glossary',
-         'title': 'Garment Manufacturing Glossary: 35 Apparel Sourcing Terms Defined | The Manufacturing House',
-         'desc': 'Plain-English definitions of garment manufacturing and sourcing terms: AQL, BOM, CMT, FOB, DDP, GSM, lab dip, marker, MOQ, PP sample, tech pack and more.',
+         'title': 'Garment Manufacturing Glossary: %d Apparel Sourcing Terms Defined | The Manufacturing House' % len(TERMS),
+         'desc': 'Plain-English definitions of garment manufacturing and sourcing terms: AQL, BOM, CMT, FOB, DDP, GSM, lab dip, MOQ, PP sample, single jersey, tech pack and more.',
          'keywords': 'garment manufacturing glossary, apparel terms, clothing production terms, what is CMT, what is AQL, what is a lab dip',
          'hero': 'factory-onsite-2024-19.jpg', 'hero_alt': 'Cut panels being bundled and ticketed',
          'eyebrow': 'Glossary', 'h1': 'Garment manufacturing glossary.', 'h1_plain': 'Garment manufacturing glossary',
          'lede': 'The words merchandisers, factories and sourcing teams use every day, defined in plain English.',
-         'answer': '<p>This glossary defines %d garment manufacturing and sourcing terms used by The Manufacturing House and the wider apparel industry, from AQL and BOM to tech pack and yarn-dyed.</p>' % len(TERMS),
+         'answer': '<p>This glossary defines %d garment manufacturing and sourcing terms used by The Manufacturing House and the wider apparel industry, from AQL and BOM to white label and zardozi.</p>' % len(TERMS),
          'terms': TERMS,
          'sections': [('A–Z', '<dl class="gl">' + ''.join('<dt id="%s"><strong>%s</strong></dt><dd><p>%s</p></dd>' % (
              ''.join(c for c in n.lower().split(' (')[0].replace(' ', '-') if c.isalnum() or c == '-'), n, d) for n, d in TERMS) + '</dl>')],

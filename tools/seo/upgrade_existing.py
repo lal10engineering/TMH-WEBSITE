@@ -10,7 +10,7 @@ import re
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 SITE = 'https://themanufacturinghouse.com'
-UPDATED = '2026-12-09'
+UPDATED = '2026-12-15'
 
 PAGES = {
     # file: (breadcrumb name, keyword eyebrow replacing the plain one, hero image to load eagerly)
@@ -43,6 +43,11 @@ SERVICE_CATALOG = [
     ('Sportswear and jersey manufacturing', 'sportswear-jersey-manufacturer-india.html'),
     ('Sleepwear and loungewear manufacturing', 'sleepwear-loungewear-manufacturer-india.html'),
     ('Handloom, block print and embroidered clothing', 'handloom-block-print-embroidery-clothing-india.html'),
+    ('Trousers and bottoms manufacturing', 'trousers-bottoms-manufacturer-india.html'),
+    ("Women's tops and blouses manufacturing", 'womens-tops-blouses-manufacturer-india.html'),
+    ('Soft-home and home textiles manufacturing', 'home-textiles-soft-home-manufacturer-india.html'),
+    ('Jackets and outerwear manufacturing', 'jackets-outerwear-manufacturer-india.html'),
+    ('Denim manufacturing', 'denim-manufacturer-india.html'),
 ]
 
 FL_CSS = ('<style id="seo-fl">.fl{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:28px 40px;'
@@ -101,6 +106,12 @@ def upgrade(fname, links_band):
                       '<link rel="canonical" href="%s">\n<link rel="alternate" hreflang="en" href="%s">\n'
                       '<link rel="alternate" hreflang="x-default" href="%s">' % (canon, canon, canon), 1)
 
+    # 5b. RSS feed discovery
+    if 'href="/feed.xml"' not in s:
+        s = s.replace('<link rel="sitemap" type="application/xml" href="/sitemap.xml">',
+                      '<link rel="sitemap" type="application/xml" href="/sitemap.xml">\n'
+                      '<link rel="alternate" type="application/rss+xml" title="The Manufacturing House: buyer guides" href="/feed.xml">', 1)
+
     # 6. JSON-LD: offer catalog on the Organization, breadcrumb, dateModified, speakable
     m = re.search(r'(<!-- seo:start -->.*?<script type="application/ld\+json">\n)(.*?)(\n</script>)', s, re.S)
     data = json.loads(m.group(2))
@@ -112,7 +123,8 @@ def upgrade(fname, links_band):
     if not org['numberOfEmployees']:
         del org['numberOfEmployees']
     for extra in ['Garment manufacturing in India', 'Kidswear manufacturing', 'Sportswear and jersey manufacturing',
-                  'GOTS organic cotton clothing', 'Incoterms and garment export', 'Hand block printing']:
+                  'GOTS organic cotton clothing', 'Incoterms and garment export', 'Hand block printing',
+                  'Garment quality inspection (AQL)', 'Fabric selection and GSM', 'Home textiles']:
         if extra not in org.setdefault('knowsAbout', []):
             org['knowsAbout'].append(extra)
     for n in g:
