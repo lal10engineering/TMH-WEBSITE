@@ -7,6 +7,7 @@ to the site root. Facts about the company live in FACTS below: change them in on
 place and every page, schema block and llms file picks them up.
 """
 import html
+import urllib.parse
 import json
 import os
 import re
@@ -25,6 +26,8 @@ from content_more import GUIDES as MORE_GUIDES, PRODUCTS as MORE_PRODUCTS  # noq
 
 from content_more2 import (GUIDES as MORE_GUIDES2, PRODUCTS as MORE_PRODUCTS2,  # noqa: E402
                            SRC as SOURCES, SOURCES_FOR)
+
+from content_countries import build_country_pages, hub_page as country_hub, calc_data  # noqa: E402
 
 PRODUCT_PAGES = PRODUCT_PAGES + MORE_PRODUCTS + MORE_PRODUCTS2
 GUIDE_PAGES = GUIDE_PAGES + MORE_GUIDES + MORE_GUIDES2
@@ -61,9 +64,13 @@ NAV = [('index.html', 'Home'), ('about.html', 'About'), ('manufacturing.html', '
        ('services.html', 'Services'), ('lookbook.html', 'Lookbook'), ('guides.html', 'Guides'),
        ('team.html', 'Team'), ('investors.html', 'Investors')]
 
-SECTION_LABEL = {'service': 'Services', 'product': 'Services', 'market': 'Services', 'guide': 'Guides'}
+SECTION_LABEL = {'service': 'Services', 'product': 'Services', 'market': 'Services', 'guide': 'Guides',
+                 'country': 'By country'}
 SECTION_HUB = {'service': 'services.html', 'product': 'services.html', 'market': 'services.html',
-               'guide': 'guides.html'}
+               'guide': 'guides.html', 'country': 'clothing-manufacturer-by-country.html'}
+COUNTRY_PAGES = []  # filled in main()
+POPULAR = ['germany', 'france', 'netherlands', 'spain', 'italy', 'sweden', 'denmark', 'switzerland', 'israel',
+           'saudi-arabia', 'canada', 'australia', 'russia', 'poland']
 
 
 def esc(s):
@@ -75,7 +82,7 @@ def strip_tags(s):
 
 
 def all_pages():
-    return SERVICE_PAGES + PRODUCT_PAGES + MARKET_PAGES + GUIDE_PAGES
+    return SERVICE_PAGES + PRODUCT_PAGES + MARKET_PAGES + GUIDE_PAGES + COUNTRY_PAGES
 
 
 def page_index():
@@ -112,14 +119,16 @@ def footer_links_html():
     return ('<nav class="fl" aria-label="Services, products, markets and guides">'
             + col('Services', [p['slug'] for p in SERVICE_PAGES])
             + col('What we make', [p['slug'] for p in PRODUCT_PAGES])
-            + col('Markets we ship to', [p['slug'] for p in MARKET_PAGES])
+            + col('Markets we ship to', [p['slug'] for p in MARKET_PAGES]).replace(
+                '</div>', '<a href="clothing-manufacturer-by-country.html"><strong>All countries →</strong></a></div>')
+            + col('Popular countries', ['clothing-manufacturer-india-' + c for c in POPULAR])
             + col('Buyer guides', [p['slug'] for p in GUIDE_PAGES])
             + '</nav>')
 
 
 def footer_html():
     nav = ''.join('<a href="%s" style="color:#fff;text-decoration:none">%s</a>' % (h, t) for h, t in NAV)
-    nav += '<a href="faq.html" style="color:#fff;text-decoration:none">FAQ</a><a href="glossary.html" style="color:#fff;text-decoration:none">Glossary</a><a href="contact.html" style="color:#fff;text-decoration:none">Contact</a>'
+    nav += '<a href="faq.html" style="color:#fff;text-decoration:none">FAQ</a><a href="glossary.html" style="color:#fff;text-decoration:none">Glossary</a><a href="contact.html" style="color:#fff;text-decoration:none">Contact</a><a href="clothing-manufacturer-by-country.html" style="color:#fff;text-decoration:none">Countries</a><a href="privacy.html" style="color:#fff;text-decoration:none">Privacy</a>'
     certs = ''.join(
         '<span class="cert"><img src="assets/images/%s" alt="%s" loading="lazy"></span>' % (f, a)
         for f, a in [('cert_bsci.png', 'amfori BSCI'), ('cert_wrap.png', 'WRAP'), ('cert_gots.png', 'GOTS'),
@@ -144,13 +153,41 @@ def cta_html():
 <p class="mono eyebrow" style="color:#FF6B52">Start a project</p>
 <h2 class="disp" style="font-size:clamp(40px,5.4vw,84px);color:#fff;margin-top:18px">Send us a tech pack. We’ll send back a sample.</h2>
 <p class="lede" style="color:#CFCBC3;max-width:760px;margin-top:22px">Send a tech pack, a reference garment or just a target price. A merchandiser replies within one working day with costing, MOQ and a sampling slot. Low MOQs {FACTS['moq']}.</p>
+{lead_form_html()}
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:30px">
-<a class="btn btn-red" href="mailto:contact@lal10.com?subject=Production%20enquiry%20-%20The%20Manufacturing%20House">Email contact@lal10.com {ARROW}</a>
+<a class="btn btn-ghost" style="color:#fff" href="mailto:contact@lal10.com?subject=Production%20enquiry%20-%20The%20Manufacturing%20House">Or email contact@lal10.com</a>
 <a class="btn btn-ghost" style="color:#fff" href="{WA}" target="_blank" rel="noopener">WhatsApp +91 91671 06930</a>
-<a class="btn btn-ghost" style="color:#fff" href="index.html#start">Fill the 4-step brief</a>
 </div>
 </div>
 </section>'''
+
+
+def lead_form_html():
+    cats = ['Shirts', 'Tops &amp; blouses', 'Dresses', 'T-shirts &amp; knits', 'Trousers &amp; bottoms', 'Jackets &amp; outerwear',
+            'Denim', 'Kidswear', 'Sportswear', 'Sleepwear &amp; loungewear', 'Soft-home', 'Craft / handloom', 'Several categories']
+    qty = ['25–100', '100–500', '500–2,000', '2,000–10,000', '10,000+']
+    opt = lambda xs: ''.join('<option>%s</option>' % x for x in xs)
+    return f'''<form class="lead" novalidate aria-label="Get a quote">
+<div class="lead-fields">
+<div class="lead-grid">
+<label>Your name *<input name="name" autocomplete="name" required></label>
+<label>Brand / company<input name="company" autocomplete="organization"></label>
+<label>Work email *<input name="email" type="email" autocomplete="email" required></label>
+<label>Phone / WhatsApp<input name="phone" type="tel" autocomplete="tel"></label>
+<label>Country *<select name="country" required><option value="">Choose a country</option></select></label>
+<label hidden>Which country?<input name="country_other"></label>
+<label>What are you making?<select name="category"><option value="">Choose</option>{opt(cats)}</select></label>
+<label>Units per style<select name="quantity"><option value="">Choose</option>{opt(qty)}</select></label>
+<label>Target launch<input name="launch" placeholder="e.g. March 2027"></label>
+</div>
+<label class="lead-msg">Tell us about the order<textarea name="message" rows="3" placeholder="Styles, fabric, target price, FOB or landed, links to a tech pack or references"></textarea></label>
+<label class="lead-hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="lead-err" role="alert" hidden></p>
+<button type="submit" class="btn btn-red">Get costing, MOQ and a sampling slot {ARROW}</button>
+<p class="lead-note">A merchandiser replies within one working day. We use your details only to reply to this enquiry. <a href="privacy.html">Privacy</a>.</p>
+</div>
+<div class="lead-done" hidden></div>
+</form>'''
 
 
 def head_html(p, url, graph, hero):
@@ -175,6 +212,8 @@ def head_html(p, url, graph, hero):
 <link rel="stylesheet" href="css/content.css">
 <link rel="stylesheet" href="css/mobile.css">
 <script src="js/mobile.js" defer></script>
+<script src="js/lead-config.js" defer></script>
+<script src="js/lead.js" defer></script>
 <!-- seo:start -->
 <meta name="description" content="{esc(desc)}">
 {('<meta name="keywords" content="%s">' % esc(kw)) if kw else ''}
@@ -285,11 +324,11 @@ def graph_for(p, url, crumbs):
     bc['@id'] = url + '#breadcrumb'
     g.append(bc)
     t = p.get('type')
-    if t in ('service', 'product', 'market'):
+    if t in ('service', 'product', 'market', 'country'):
         svc = {'@type': 'Service', '@id': url + '#service', 'name': p['h1_plain'],
                'serviceType': p.get('service_type', p['nav']), 'description': strip_tags(p['answer']),
                'provider': {'@id': ORG_ID}, 'url': url, 'image': hero,
-               'areaServed': p.get('area', ['United States', 'United Kingdom', 'European Union',
+               'areaServed': [{'@type': 'Country', 'name': a} for a in p['area']] if t == 'country' else p.get('area', ['United States', 'United Kingdom', 'European Union',
                                             'Middle East', 'Japan', 'India']),
                'availableChannel': {'@type': 'ServiceChannel', 'serviceUrl': url,
                                     'servicePhone': '+91-91671-06930', 'availableLanguage': ['English', 'Hindi']}}
@@ -384,7 +423,9 @@ def body_html(p, crumbs):
     secs = ''.join('<section class="sec%s" id="s%d"><div class="wrap narrow"><h2 class="disp h2">%s</h2>%s</div></section>'
                    % (' alt' if i % 2 else '', i + 1, h, b) for i, (h, b) in enumerate(p['sections']))
     active = SECTION_HUB.get(p.get('type'), p.get('active', ''))
-    return f'''<body>
+    country = p['country']['slug'] if p.get('country') else ''
+    return f'''<body{(' data-country="%s"' % country) if country else ''}>
+<script type="application/json" id="tmh-dest">{json.dumps(calc_data(), ensure_ascii=False)}</script>
 <a class="skip" href="#main">Skip to content</a>
 <div class="page">
 {header_html(active)}
@@ -429,6 +470,8 @@ def write_page(p):
     crumbs.append((p['nav'], p['slug'] + '.html'))
     graph = graph_for(p, url, crumbs)
     out = head_html(p, url, graph, p['hero']) + '\n' + body_html(p, crumbs)
+    if p.get('wa_text'):
+        out = out.replace(WA, 'https://wa.me/919167106930?text=' + urllib.parse.quote(p['wa_text']))
     with open(os.path.join(ROOT, p['slug'] + '.html'), 'w', encoding='utf-8', newline='\n') as f:
         f.write(out)
 
@@ -501,13 +544,14 @@ def md(s):
 def write_llms(pages, hubs):
     head = open(os.path.join(HERE, 'llms_head.md'), encoding='utf-8').read().strip()
     groups = [('Services', SERVICE_PAGES), ('Products we manufacture', PRODUCT_PAGES),
-              ('Markets we ship to', MARKET_PAGES), ('Buyer guides', GUIDE_PAGES)]
+              ('Markets we ship to', MARKET_PAGES), ('Countries we ship to', COUNTRY_PAGES), ('Buyer guides', GUIDE_PAGES)]
     lines = [head, '', '## Core pages',
              '- [Home](%s/): overview, brands, capacity, FAQ' % SITE,
              '- [Manufacturing](%s/manufacturing.html): the 9-step order journey, FOCO model, compliance, specs, crafts, FAQ' % SITE,
              '- [Services hub](%s/services.html): every service, product category and market' % SITE,
              '- [Lookbook](%s/lookbook.html): customisable private label collections for menswear, womenswear, kidswear and sportswear' % SITE,
              '- [Guides hub](%s/guides.html): buyer guides on sourcing clothing from India' % SITE,
+             '- [By country](%s/clothing-manufacturer-by-country.html): ports, transit, labels and duty for every destination country' % SITE,
              '- [FAQ](%s/faq.html): every buyer question in one place' % SITE,
              '- [Glossary](%s/glossary.html): garment manufacturing terms defined' % SITE,
              '- [Contact](%s/contact.html): email, WhatsApp, phone and offices' % SITE,
@@ -532,6 +576,8 @@ def write_llms(pages, hubs):
         if p.get('facts'):
             full += [''] + ['- %s: %s' % (strip_tags(k), strip_tags(v)) for k, v in p['facts']]
         for h, b in p['sections']:
+            if 'class="calc"' in b:
+                continue
             full += ['', '## ' + strip_tags(h), '', md(b)]
         if p.get('sources'):
             full += ['', '## Sources'] + ['- [%s](%s)' % SOURCES[k] for k in p['sources']]
@@ -568,6 +614,39 @@ def write_feed(guides):
         f.write(xml)
 
 
+def privacy_page():
+    return {
+        'slug': 'privacy', 'active': '', 'priority': '0.3', 'nav': 'Privacy',
+        'title': 'Privacy Notice | The Manufacturing House by Lal10',
+        'desc': 'How The Manufacturing House (Bhagwandas Retail Pvt Ltd, Lal10) uses the details you send through enquiry forms, email and WhatsApp.',
+        'hero': 'p_office.jpg', 'hero_alt': 'The Lal10 team at their desks in the Noida office',
+        'eyebrow': 'Privacy', 'h1': 'Privacy notice.', 'h1_plain': 'Privacy notice',
+        'lede': 'What we collect when you contact us, why, and how to ask us to change or delete it.',
+        'answer': '<p>When you send an enquiry we use your name, company, contact details, country and order details only to reply, '
+                  'prepare quotes and run any order that follows. We do not sell your data. Email '
+                  '<a href="mailto:contact@lal10.com">contact@lal10.com</a> to see, correct or delete what we hold.</p>',
+        'sections': [
+            ('Who we are', '<p>This website is run by Bhagwandas Retail Pvt Ltd (Lal10), Noida, Uttar Pradesh, India, trading as '
+                           'The Manufacturing House. Contact: <a href="mailto:contact@lal10.com">contact@lal10.com</a>.</p>'),
+            ('What we collect', '<ul><li>What you type into an enquiry form, email or WhatsApp message: name, company, email, phone, '
+                                'country and order details.</li><li>Basic context sent with a form: the page you were on, the page you '
+                                'first landed on, the referring site and campaign tags (such as utm_source) in the link you followed.</li>'
+                                '<li>We do not set advertising or tracking cookies. The campaign context is kept in your browser tab only '
+                                'until you close it.</li></ul>'),
+            ('Why we use it', '<p>To answer your enquiry, send costing, MOQ and sampling details, and manage any order that follows '
+                              '(steps you ask for before a contract, and our legitimate interest in replying to business enquiries).</p>'),
+            ('Where it is kept and for how long', '<p>In our business email and, if configured, a secure spreadsheet used by the sales '
+                                                  'team. We keep enquiry details while we are discussing or running work with you, and '
+                                                  'delete them when they are no longer needed.</p>'),
+            ('Third parties', '<p>Pages load fonts from Google Fonts, and some pages play videos from YouTube; those services receive '
+                              'your IP address. WhatsApp messages are handled by WhatsApp (Meta).</p>'),
+            ('Your rights', '<p>You can ask to see, correct or delete your data, or object to how we use it, by emailing '
+                            '<a href="mailto:contact@lal10.com">contact@lal10.com</a>. If you are in the EU or UK you may also complain '
+                            'to your data protection authority.</p>'),
+        ],
+    }
+
+
 def write_404():
     out = f'''<!doctype html>
 <html lang="en">
@@ -582,8 +661,11 @@ def write_404():
 <link rel="stylesheet" href="css/content.css">
 <link rel="stylesheet" href="css/mobile.css">
 <script src="js/mobile.js" defer></script>
+<script src="js/lead-config.js" defer></script>
+<script src="js/lead.js" defer></script>
 </head>
 <body>
+<script type="application/json" id="tmh-dest">{json.dumps(calc_data(), ensure_ascii=False)}</script>
 <div class="page">
 {header_html('')}
 <section class="hero" style="min-height:520px"><img src="assets/images/factory-onsite-2024-10.jpg" alt="" fetchpriority="high"><div class="shade"></div>
@@ -605,14 +687,20 @@ def write_404():
 
 
 def main():
+    COUNTRY_PAGES[:] = build_country_pages(FACTS)
     pages = all_pages()
     for p in pages:
         write_page(p)
     hubs = build_hubs(FACTS, SERVICE_PAGES, PRODUCT_PAGES, MARKET_PAGES, GUIDE_PAGES)
+    hubs += [country_hub(COUNTRY_PAGES), privacy_page()]
+    svc = next(h for h in hubs if h['slug'] == 'services')
+    svc['sections'] = svc['sections'] + [('Countries we ship to', '<p>Pages for %d destination countries, with ports, transit, '
+                                          'label rules and duty: <a href="clothing-manufacturer-by-country.html">see every country</a>.</p>'
+                                          % len(COUNTRY_PAGES))]
     for p in hubs:
         write_page(p)
     extra = [(p, '0.8', 'monthly') for p in SERVICE_PAGES + PRODUCT_PAGES]
-    extra += [(p, '0.7', 'monthly') for p in MARKET_PAGES + GUIDE_PAGES]
+    extra += [(p, '0.7', 'monthly') for p in MARKET_PAGES + GUIDE_PAGES + COUNTRY_PAGES]
     extra += [(p, p.get('priority', '0.7'), 'monthly') for p in hubs]
     write_sitemap(extra)
     write_llms(pages, hubs)

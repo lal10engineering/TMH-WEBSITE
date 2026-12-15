@@ -116,3 +116,27 @@ tbody th{font-weight:600;width:34%}
 .gl dt{margin-top:22px;font-family:'Archivo',sans-serif;font-size:19px}
 .gl dd{margin:6px 0 0;padding-left:0}
 .gl dd p{margin:0}
+
+/* lead form */
+.lead{margin-top:34px;max-width:980px}
+.lead-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px 18px}
+.lead label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:#CFCBC3;font-family:'JetBrains Mono',monospace;letter-spacing:.02em}
+.lead input,.lead select,.lead textarea{font:16px/1.4 'Inter',sans-serif;color:#fff;background:#16181C;border:1px solid #3A3D44;border-radius:4px;padding:12px 14px;min-height:46px}
+.lead input:focus,.lead select:focus,.lead textarea:focus{outline:2px solid #FF6B52;outline-offset:1px;border-color:#FF6B52}
+.lead label[hidden],.lead [hidden]{display:none!important}
+.lead-msg{margin-top:14px}
+.lead button{margin-top:18px;border:0;cursor:pointer;font-size:16px}
+.lead-hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.lead-err{color:#FF8A75;margin:12px 0 0}
+.lead-note{color:#A9A59C;font-size:13px;margin:12px 0 0}
+.lead-note a,.lead-done a{color:#fff}
+.lead-done{background:#16181C;border-left:4px solid #FF6B52;padding:22px 26px;color:#fff;font-size:17px;line-height:1.55}
+.lead-done p{margin:0 0 12px}
+.lead-btns{display:flex;flex-wrap:wrap;gap:12px}
+/* delivery calculator */
+.calc{background:#fff;border:1px solid #E2DDD2;padding:22px 24px}
+.calc-in{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px 18px;margin-bottom:18px}
+.calc-in label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-family:'JetBrains Mono',monospace}
+.calc-in input,.calc-in select{font:16px 'Inter',sans-serif;padding:10px 12px;border:1px solid #CFCBC3;border-radius:4px;min-height:44px;background:#fff}
+.calc-out .btn{margin-top:14px}
+.calc-note{font-size:13px;color:#6B675F;margin:10px 0 0;line-height:1.5}
