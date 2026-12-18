@@ -11,7 +11,7 @@
 (function () {
   var CFG = window.TMH_LEAD || {};
   var EMAIL = CFG.email || 'contact@lal10.com';
-  var WA = CFG.wa || '919167106930';
+  var WA = CFG.wa || '918586052969';
   var LANG = (document.documentElement.lang || 'en').slice(0, 2);
   function json(id) { try { return JSON.parse(document.getElementById(id).textContent); } catch (e) { return {}; } }
   var DEST = json('tmh-dest');
@@ -178,9 +178,11 @@
       if (CFG.endpoint) {
         var btn = form.querySelector('button[type=submit]');
         btn.disabled = true;
-        fetch(CFG.endpoint, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d) })
-          .then(function () { done(form, d); })
-          .catch(function () { CFG.endpoint = ''; done(form, d); });
+        var same = CFG.endpoint.charAt(0) === '/';   // our own /api/lead: we can read the answer
+        fetch(CFG.endpoint, same ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) }
+          : { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d) })
+          .then(function (r) { if (same && !r.ok) throw new Error('send'); done(form, d); })
+          .catch(function () { CFG.endpoint = ''; btn.disabled = false; done(form, d); });
       } else {
         done(form, d);
       }

@@ -91,7 +91,7 @@ function doPost(e) {
     cache.put(key, '1', 21600);
     var r = REPLY[d.lang] || REPLY.en;
     MailApp.sendEmail({ to: d.email, replyTo: NOTIFY, name: REPLY_NAME, subject: r[0] + ' | The Manufacturing House',
-                        body: (d.name ? d.name + ',\n\n' : '') + r[1] + '\n\nThe Manufacturing House by Lal10\ncontact@lal10.com · WhatsApp +91 91671 06930' });
+                        body: (d.name ? d.name + ',\n\n' : '') + r[1] + '\n\nThe Manufacturing House by Lal10\ncontact@lal10.com · WhatsApp +91 85860 52969' });
   }
   return ok();
 }

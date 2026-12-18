@@ -17,6 +17,18 @@ sudo mkdir -p /var/www/tmh
 sudo rsync -a --delete --exclude .git --exclude deploy "$SRC"/ /var/www/tmh/
 sudo chown -R www-data:www-data /var/www/tmh
 
+# Form mailer (deploy/forms). The SMTP password lives only in /etc/tmh-forms.env.
+sudo mkdir -p /opt/tmh-forms
+sudo cp "$SRC/deploy/forms/tmh_forms.py" /opt/tmh-forms/
+sudo cp "$SRC/deploy/forms/tmh-forms.service" /etc/systemd/system/
+if [ ! -f /etc/tmh-forms.env ]; then
+  sudo install -m 600 -o root -g root "$SRC/deploy/forms/tmh-forms.env.example" /etc/tmh-forms.env
+  echo "Created /etc/tmh-forms.env: put the real SMTP app password in it, then: sudo systemctl restart tmh-forms"
+fi
+sudo systemctl daemon-reload
+sudo systemctl enable tmh-forms
+sudo systemctl restart tmh-forms
+
 sudo cp "$SRC/deploy/nginx-tmh.conf" /etc/nginx/sites-available/tmh
 sudo ln -sf /etc/nginx/sites-available/tmh /etc/nginx/sites-enabled/tmh
 sudo rm -f /etc/nginx/sites-enabled/default

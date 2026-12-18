@@ -10,9 +10,9 @@
  *   ('AW-123456789/AbCdEf'), fired on every submitted enquiry. Both need ga4 and consent.
  */
 window.TMH_LEAD = {
-  endpoint: '',
+  endpoint: '/api/lead',
   email: 'contact@lal10.com',
-  wa: '919167106930',
+  wa: '918586052969',
   ga4: '',
   adsId: '',
   adsConversion: ''

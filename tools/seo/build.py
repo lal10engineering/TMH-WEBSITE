@@ -41,7 +41,7 @@ UPDATED = '2026-12-15'
 UPDATED_HUMAN = '15 December 2026'
 FIRST_PUBLISHED = '2026-12-09'
 ORG_ID = SITE + '/#org'
-WA = ('https://wa.me/919167106930?text=Hi%20The%20Manufacturing%20House%2C%20I%27d%20'
+WA = ('https://wa.me/918586052969?text=Hi%20The%20Manufacturing%20House%2C%20I%27d%20'
       'like%20to%20discuss%20a%20production%20order.')
 
 FACTS = {
@@ -54,7 +54,7 @@ FACTS = {
     'livelihoods': '40,000+',
     'founded': '2017',
     'email': 'contact@lal10.com',
-    'wa': '+91 91671 06930',
+    'wa': '+91 85860 52969',
 }
 
 ARROW = ('<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
@@ -191,7 +191,7 @@ def footer_html():
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:40px;border-top:1px solid rgba(255,255,255,.16);padding-top:44px;font-size:15px;line-height:1.6">
 <div style="display:flex;flex-direction:column;gap:14px"><img src="assets/images/logo.png" alt="Lal10" loading="lazy" style="height:64px;width:auto;align-self:flex-start"><span style="color:#A9A59C">The Manufacturing House is operated by Bhagwandas Retail Pvt Ltd (Lal10). Fair Trade certified.</span></div>
 <div style="display:flex;flex-direction:column;gap:10px"><span class="mono" style="color:#A9A59C">Explore</span>{nav}</div>
-<div style="display:flex;flex-direction:column;gap:10px"><span class="mono" style="color:#A9A59C">Talk to us</span><a href="mailto:contact@lal10.com" style="color:#fff;text-decoration:none">contact@lal10.com</a><a href="{WA}" target="_blank" rel="noopener" style="color:#fff;text-decoration:none">WhatsApp +91 91671 06930</a><a href="tel:+918890584844" style="color:#fff;text-decoration:none">+91 88905 84844</a></div>
+<div style="display:flex;flex-direction:column;gap:10px"><span class="mono" style="color:#A9A59C">Talk to us</span><a href="mailto:contact@lal10.com" style="color:#fff;text-decoration:none">contact@lal10.com</a><a href="{WA}" target="_blank" rel="noopener" style="color:#fff;text-decoration:none">WhatsApp +91 85860 52969</a><a href="tel:+918586052969" style="color:#fff;text-decoration:none">+91 85860 52969</a></div>
 <div style="display:flex;flex-direction:column;gap:10px"><span class="mono" style="color:#A9A59C">Offices</span><span>India (HQ, Noida) · United States · Japan</span><span class="mono" style="color:#A9A59C;margin-top:8px">Network compliance</span><span style="display:flex;flex-wrap:wrap;gap:6px">{certs}</span></div>
 </div>
 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px"><p class="mono" style="margin:0;color:#A9A59C;font-size:11px">© 2026 The Manufacturing House · themanufacturinghouse.com</p><p class="mono" style="margin:0;color:#A9A59C;font-size:11px">Made in India. Worn everywhere.</p></div>
@@ -208,7 +208,7 @@ def cta_html():
 {lead_form_html()}
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:30px">
 <a class="btn btn-ghost" style="color:#fff" href="mailto:contact@lal10.com?subject=Production%20enquiry%20-%20The%20Manufacturing%20House">{U['or_email']} contact@lal10.com</a>
-<a class="btn btn-ghost" style="color:#fff" href="{WA}" target="_blank" rel="noopener">WhatsApp +91 91671 06930</a>
+<a class="btn btn-ghost" style="color:#fff" href="{WA}" target="_blank" rel="noopener">WhatsApp +91 85860 52969</a>
 </div>
 </div>
 </section>'''
@@ -344,7 +344,7 @@ def org_ref():
             'alternateName': ['The Manufacturing House by Lal10', 'Lal10'],
             'legalName': 'Bhagwandas Retail Pvt Ltd', 'url': SITE + '/',
             'logo': SITE + '/assets/images/logo.png', 'email': FACTS['email'],
-            'telephone': '+91-91671-06930', 'foundingDate': FACTS['founded'],
+            'telephone': '+91-85860-52969', 'foundingDate': FACTS['founded'],
             'address': {'@type': 'PostalAddress', 'addressLocality': 'Noida',
                         'addressRegion': 'Uttar Pradesh', 'addressCountry': 'IN'},
             'description': ('The Manufacturing House by Lal10 is a garment manufacturer and buying house in India. '
@@ -355,7 +355,7 @@ def org_ref():
             'image': SITE + '/assets/images/factory-onsite-2024-12.jpg',
             'areaServed': ['United States', 'United Kingdom', 'European Union', 'Middle East', 'Japan', 'India'],
             'contactPoint': [{'@type': 'ContactPoint', 'contactType': 'sales', 'email': FACTS['email'],
-                              'telephone': '+91-91671-06930', 'availableLanguage': ['English', 'Hindi'],
+                              'telephone': '+91-85860-52969', 'availableLanguage': ['English', 'Hindi'],
                               'areaServed': 'Worldwide'}],
             'founder': FOUNDERS,
             'award': ['Forbes Asia 30 Under 30 2020', 'Forbes India 30 Under 30',
@@ -412,7 +412,7 @@ def graph_for(p, url, crumbs):
                'areaServed': [{'@type': 'Country', 'name': a} for a in p['area']] if t in ('country', 'lang') else p.get('area', ['United States', 'United Kingdom', 'European Union',
                                             'Middle East', 'Japan', 'India']),
                'availableChannel': {'@type': 'ServiceChannel', 'serviceUrl': url,
-                                    'servicePhone': '+91-91671-06930', 'availableLanguage': ['English', 'Hindi']}}
+                                    'servicePhone': '+91-85860-52969', 'availableLanguage': ['English', 'Hindi']}}
         if p.get('offers'):
             svc['hasOfferCatalog'] = {'@type': 'OfferCatalog', 'name': p['nav'], 'itemListElement': [
                 {'@type': 'Offer', 'itemOffered': {'@type': 'Service', 'name': o}} for o in p['offers']]}
@@ -567,7 +567,7 @@ def write_page(p):
     graph = graph_for(p, url, crumbs)
     out = head_html(p, url, graph, p['hero']) + '\n' + body_html(p, crumbs)
     if p.get('wa_text'):
-        out = out.replace(WA, 'https://wa.me/919167106930?text=' + urllib.parse.quote(p['wa_text']))
+        out = out.replace(WA, 'https://wa.me/918586052969?text=' + urllib.parse.quote(p['wa_text']))
     with open(os.path.join(ROOT, p['slug'] + '.html'), 'w', encoding='utf-8', newline='\n') as f:
         f.write(out)
     U = UI_EN

@@ -32,10 +32,12 @@ How to put it online
   S3, etc.).
 
 Notes for the developer
-  - The "Start a project" brief opens the visitor's email app with a pre-filled message to
-    contact@lal10.com. The tech-pack file is not uploaded anywhere; the visitor attaches it to that
-    email. Connect a form service or backend if you want uploads to come in directly.
-  - Contact links use contact@lal10.com and WhatsApp +91 91671 06930.
+  - Forms are emailed by the mailer in deploy/forms/tmh_forms.py (nginx passes /api/brief and
+    /api/lead to it). The "Start a project" brief (js/brief.js) and the enquiry / quick-quote forms
+    (js/lead.js, endpoint in js/lead-config.js) arrive at contact@lal10.com from launchpad@lal10.com;
+    the visitor gets a copy (in the page language for lead forms) and every submission is kept in
+    /var/lib/tmh-forms. The Google app password lives only in /etc/tmh-forms.env on the server.
+  - Contact links use contact@lal10.com and WhatsApp +91 85860 52969.
 
 
 Image credits and licences
