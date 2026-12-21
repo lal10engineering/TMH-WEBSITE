@@ -160,3 +160,6 @@ tbody th{font-weight:600;width:34%}
 [dir=rtl] .lead-done{border-left:0;border-right:4px solid #FF6B52}
 [dir=rtl] .facts th,[dir=rtl] .tbl th,[dir=rtl] .tbl td{text-align:right}
 [dir=rtl] .mono,[dir=rtl] .eyebrow,[dir=rtl] .facts caption{letter-spacing:0!important}
+
+/* slop-cleanup */
+.eyebrow{display:none}
