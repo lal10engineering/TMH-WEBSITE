@@ -1,6 +1,6 @@
 /* Shared styles for the service, product, market, guide and hub pages.
    Matches the look of the main pages (Archivo / Inter / JetBrains Mono, ink + red). */
-body{margin:0;background:#F5F3EF;color:#15161A;font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{margin:0;background:#F5F5F6;color:#15161A;font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 a{color:#15161A}a:hover{color:#B3261E}
 img,video{display:block;max-width:100%}
 .page{width:100%;overflow-x:clip;position:relative}
